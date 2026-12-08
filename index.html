@@ -372,22 +372,103 @@
             background: #fff;
         }
 
-        /* Latest News Content Block */
+        /* Latest News Content Block & Carousel */
         .news-content-block {
             margin-top: 25px;
             border-top: 1px solid var(--border-color);
             padding-top: 20px;
         }
 
-        .news-img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
+        .news-carousel {
+            position: relative;
+            overflow: hidden;
             border-radius: 18px;
             margin-top: 15px;
             border: 2px solid var(--border-color);
             box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            background: rgba(12, 14, 20, 0.65);
+        }
+
+        .news-carousel-track {
+            display: flex;
+            transition: transform 0.45s ease;
+        }
+
+        .news-slide {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .news-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
             display: block;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--btn-bg);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .carousel-arrow:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .carousel-arrow.prev {
+            right: 12px;
+        }
+
+        .carousel-arrow.next {
+            left: 12px;
+        }
+
+        .news-details-bar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .details-btn {
+            background: var(--btn-bg);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 10px 22px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .details-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .slide-counter {
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.95rem;
         }
 
         /* Specializations Accordion */
@@ -445,16 +526,28 @@
             font-size: 1.1rem;
         }
 
-        /* Gallery Placeholder */
-        .gallery-placeholder {
+        /* Gallery Trigger inside Card */
+        .gallery-trigger-box {
             text-align: center;
-            padding: 60px 20px;
+            padding: 35px 20px;
             background: var(--btn-bg);
             border: 2px dashed var(--accent-color);
             border-radius: 18px;
-            color: var(--text-secondary);
-            font-size: 1.4rem;
-            font-weight: 700;
+        }
+
+        .gallery-modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 14px;
+        }
+
+        .gallery-modal-grid img {
+            width: 100%;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
         }
 
         /* Contact & Facebook */
@@ -592,6 +685,15 @@
             font-size: 1.1rem;
         }
 
+        .archive-post img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-top: 12px;
+            border: 1px solid var(--border-color);
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
@@ -627,7 +729,7 @@
         <a href="#news" onclick="toggleMenu()" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</a>
         <a href="#about" onclick="toggleMenu()" data-ar="من نحن" data-en="About Us">من نحن</a>
         <a href="#specs" onclick="toggleMenu()" data-ar="الاختصاصات" data-en="Specializations">الاختصاصات</a>
-        <a href="#gallery" onclick="toggleMenu()" data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</a>
+        <a href="#gallery" onclick="toggleMenu(); openGalleryModal(); return false;" data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</a>
         <a href="#contact" onclick="toggleMenu()" data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</a>
     </nav>
 
@@ -649,9 +751,9 @@
                 <div class="ticker-wrapper">
                     <span class="news-badge" data-ar="جديد" data-en="New">جديد</span>
                     <div class="news-item" onclick="document.querySelector('.news-content-block').scrollIntoView({behavior: 'smooth'})">
-                        <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="ticker-thumb">
-                        <span class="news-date">6 ديسمبر</span>
-                        <span class="news-title-text" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</span>
+                        <img src="1000225299.jpg" alt="احتفالية ذكرى التحرير" class="ticker-thumb">
+                        <span class="news-date">7 ديسمبر</span>
+                        <span class="news-title-text" data-ar="احتفالية ذكرى التحرير" data-en="Liberation Anniversary Celebration">احتفالية ذكرى التحرير</span>
                     </div>
                 </div>
             </div>
@@ -661,15 +763,25 @@
                 <button class="archive-btn" onclick="openArchiveModal()" data-ar="عرض أرشيف الأخبار والذكريات" data-en="View News & Memories Archive">عرض أرشيف الأخبار والذكريات</button>
             </div>
 
-            <!-- المنشور الحالي -->
+            <!-- المنشور الحالي (7 ديسمبر) -->
             <div class="news-content-block">
-                <h3 style="color: var(--accent-color); font-size: 1.4rem; margin-bottom: 10px;" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</h3>
-                <p style="color: var(--accent-color); font-weight: 700; margin-bottom: 10px;">6 ديسمبر</p>
-                <p data-ar="دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق." 
-                   data-en="Invitation to attend the Liberation Anniversary Ceremony at the Third Industrial High School in Damascus.">
-                   دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق.
+                <h3 style="color: var(--accent-color); font-size: 1.4rem; margin-bottom: 10px;" data-ar="احتفالية ذكرى التحرير" data-en="Liberation Anniversary Celebration">احتفالية ذكرى التحرير</h3>
+                <p style="color: var(--accent-color); font-weight: 700; margin-bottom: 10px;">7 ديسمبر</p>
+                <p data-ar="تغطية احتفالية ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق." 
+                   data-en="Coverage of the Liberation Anniversary Celebration at the Third Industrial High School in Damascus.">
+                   تغطية احتفالية ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق.
                 </p>
-                <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="news-img">
+
+                <div class="news-carousel" id="dec7Carousel">
+                    <div class="news-carousel-track" id="dec7Track"></div>
+                    <button type="button" class="carousel-arrow prev" id="prevSlideBtn" aria-label="السابق">❯</button>
+                    <button type="button" class="carousel-arrow next" id="nextSlideBtn" aria-label="التالي">❮</button>
+                </div>
+
+                <div class="news-details-bar">
+                    <button type="button" class="details-btn" onclick="openDetailsModal()" data-ar="التفاصيل" data-en="Details">التفاصيل</button>
+                    <span class="slide-counter" id="slideCounter">1 / 11</span>
+                </div>
             </div>
         </section>
 
@@ -771,11 +883,11 @@
             </div>
         </section>
 
-        <!-- 4. قسم الصور (المعرض) -->
+        <!-- 4. قسم الصور (يفتح نافذة المعرض بدون عرض مباشر يربك الصفحة) -->
         <section class="card" id="gallery">
             <h2 data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</h2>
-            <div class="gallery-placeholder" data-ar="لا يوجد صور" data-en="No photos available">
-                لا يوجد صور
+            <div class="gallery-trigger-box">
+                <button type="button" class="archive-btn" onclick="openGalleryModal()" data-ar="فتح نافذة معرض الصور" data-en="Open Photo Gallery Window">فتح نافذة معرض الصور</button>
             </div>
         </section>
 
@@ -812,7 +924,40 @@
                 <div class="archive-post">
                     <h4>6 ديسمبر</h4>
                     <p data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</p>
+                    <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير">
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة لتفاصيل منشور 7 ديسمبر -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="تفاصيل احتفالية ذكرى التحرير — 7 ديسمبر" data-en="Liberation Anniversary Celebration Details — Dec 7">تفاصيل احتفالية ذكرى التحرير — 7 ديسمبر</h3>
+                <button class="close-modal" onclick="closeDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="archive-post">
+                    <h4 data-ar="الشرح الكامل للفعالية" data-en="Full Event Details">الشرح الكامل للفعالية</h4>
+                    <p data-ar="أقيمت في باحة الثانوية الصناعية الثالثة بدمشق فعالية احتفالية بمناسبة ذكرى التحرير، بحضور الكادر الإداري والتدريسي والطلاب والمتحدثين المشاركين، وتخللتها فقرات خطابية ومشاركات طلابية وتكريمية."
+                       data-en="A celebratory event marking the Liberation Anniversary was held in the courtyard of the Third Industrial High School in Damascus, attended by the administrative and teaching staff, students, and speakers, featuring speeches, student segments, and honors.">
+                       أقيمت في باحة الثانوية الصناعية الثالثة بدمشق فعالية احتفالية بمناسبة ذكرى التحرير، بحضور الكادر الإداري والتدريسي والطلاب والمتحدثين المشاركين، وتخللتها فقرات خطابية ومشاركات طلابية وتكريمية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة لقسم الصور -->
+    <div class="modal-overlay" id="galleryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="معرض الصور" data-en="Photo Gallery">معرض الصور</h3>
+                <button class="close-modal" onclick="closeGalleryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gallery-modal-grid" id="galleryModalGrid"></div>
             </div>
         </div>
     </div>
@@ -822,6 +967,79 @@
     </footer>
 
     <script>
+        const rawNewsImages = [
+            "1000225299.jpg",
+            "1000225293.jpg",
+            "1000225288.jpg",
+            "1000225289.jpg",
+            "1000225291.jpg",
+            "1000225292.jpg",
+            "1000225295.jpg",
+            "1000225297.jpg",
+            "1000225296.jpg",
+            "1000225294.jpg",
+            "1000225301.jpg"
+        ];
+
+        // إزالة التكرار وربط صور المنشور تلقائياً بالمعرض
+        const uniqueNewsImages = [...new Set(rawNewsImages)];
+
+        const track = document.getElementById('dec7Track');
+        const counter = document.getElementById('slideCounter');
+        const galleryModalGrid = document.getElementById('galleryModalGrid');
+        let currentSlide = 0;
+
+        function renderCarousel() {
+            track.innerHTML = uniqueNewsImages.map((src, i) => `
+                <div class="news-slide">
+                    <img src="${src}" alt="صورة 7 ديسمبر ${i + 1}" class="news-img">
+                </div>
+            `).join('');
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            track.style.transform = `translateX(${currentSlide * 100}%)`;
+            counter.textContent = `${currentSlide + 1} / ${uniqueNewsImages.length}`;
+        }
+
+        function goToSlide(idx) {
+            const total = uniqueNewsImages.length;
+            currentSlide = ((idx % total) + total) % total;
+            updateCarousel();
+        }
+
+        document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        let touchStartX = 0;
+        const carouselEl = document.getElementById('dec7Carousel');
+        carouselEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        carouselEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) goToSlide(currentSlide - 1);
+                else goToSlide(currentSlide + 1);
+            }
+        }, { passive: true });
+
+        function renderGalleryModal() {
+            galleryModalGrid.innerHTML = uniqueNewsImages.map((src, i) => `
+                <img src="${src}" alt="صورة المعرض ${i + 1}" onclick="selectSlideFromGallery(${i})">
+            `).join('');
+        }
+
+        function selectSlideFromGallery(idx) {
+            closeGalleryModal();
+            goToSlide(idx);
+            document.getElementById('dec7Carousel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        renderCarousel();
+        renderGalleryModal();
+
         document.querySelectorAll('.accordion-header').forEach(button => {
             button.addEventListener('click', () => {
                 const item = button.parentElement;
@@ -871,6 +1089,9 @@
         }
 
         const archiveModal = document.getElementById('archiveModal');
+        const detailsModal = document.getElementById('detailsModal');
+        const galleryModal = document.getElementById('galleryModal');
+
         function openArchiveModal() {
             archiveModal.classList.add('open');
         }
@@ -878,9 +1099,29 @@
             archiveModal.classList.remove('open');
         }
 
+        function openDetailsModal() {
+            detailsModal.classList.add('open');
+        }
+        function closeDetailsModal() {
+            detailsModal.classList.remove('open');
+        }
+
+        function openGalleryModal() {
+            galleryModal.classList.add('open');
+        }
+        function closeGalleryModal() {
+            galleryModal.classList.remove('open');
+        }
+
         window.onclick = function(event) {
             if (event.target == archiveModal) {
                 closeArchiveModal();
+            }
+            if (event.target == detailsModal) {
+                closeDetailsModal();
+            }
+            if (event.target == galleryModal) {
+                closeGalleryModal();
             }
         }
     </script>
