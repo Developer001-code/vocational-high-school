@@ -601,6 +601,47 @@
             fill: currentColor;
         }
 
+        /* Star Rating Card */
+        .rating-box {
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .stars-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 14px 0 18px;
+            flex-wrap: wrap;
+        }
+
+        .star-btn {
+            background: transparent;
+            border: none;
+            font-size: 2.3rem;
+            line-height: 1;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .star-btn.active,
+        .star-btn.hovered {
+            color: var(--accent-color);
+            transform: scale(1.12);
+        }
+
+        .rating-status-text {
+            min-height: 28px;
+            margin-top: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent-color);
+        }
+
         /* Modal Overlay */
         .modal-overlay {
             position: fixed;
@@ -911,6 +952,25 @@
                 </a>
             </div>
         </section>
+
+        <!-- 6. قسم تقييم الموقع بالنجوم -->
+        <section class="card" id="rating">
+            <h2 data-ar="تقييم الموقع" data-en="Rate the Website">تقييم الموقع</h2>
+            <div class="rating-box">
+                <p data-ar="ما مدى إعجابك بالموقع؟ اختر من 1 إلى 5 نجوم:" data-en="How much do you like the website? Choose from 1 to 5 stars:">
+                    ما مدى إعجابك بالموقع؟ اختر من 1 إلى 5 نجوم:
+                </p>
+                <div class="stars-row" id="starsRow" role="group" aria-label="تقييم من 1 إلى 5 نجوم">
+                    <button type="button" class="star-btn" data-rating="1" aria-label="1 نجمة">★</button>
+                    <button type="button" class="star-btn" data-rating="2" aria-label="2 نجمة">★</button>
+                    <button type="button" class="star-btn" data-rating="3" aria-label="3 نجوم">★</button>
+                    <button type="button" class="star-btn" data-rating="4" aria-label="4 نجوم">★</button>
+                    <button type="button" class="star-btn" data-rating="5" aria-label="5 نجوم">★</button>
+                </div>
+                <button type="button" class="archive-btn" id="submitRatingBtn" data-ar="إرسال التقييم" data-en="Submit Rating">إرسال التقييم</button>
+                <div class="rating-status-text" id="ratingStatus"></div>
+            </div>
+        </section>
     </main>
 
     <!-- النافذة المنبثقة لأرشيف الأخبار (الميموري) -->
@@ -1129,6 +1189,75 @@
                 closeGalleryModal();
             }
         }
+
+        // نظام التقييم بالنجوم المرتبط بـ Formspree
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvkrgjog";
+        const starButtons = Array.from(document.querySelectorAll('.star-btn'));
+        const submitRatingBtn = document.getElementById('submitRatingBtn');
+        const ratingStatus = document.getElementById('ratingStatus');
+        let selectedRating = 0;
+
+        function paintStars(value, className) {
+            starButtons.forEach((btn, i) => {
+                btn.classList.toggle(className, i < value);
+            });
+        }
+
+        starButtons.forEach(btn => {
+            const val = Number(btn.dataset.rating);
+            btn.addEventListener('mouseenter', () => paintStars(val, 'hovered'));
+            btn.addEventListener('mouseleave', () => paintStars(0, 'hovered'));
+            btn.addEventListener('click', () => {
+                selectedRating = val;
+                paintStars(selectedRating, 'active');
+                ratingStatus.textContent = currentLang === 'ar'
+                    ? `اخترت ${selectedRating} من 5 نجوم`
+                    : `Selected ${selectedRating} out of 5 stars`;
+            });
+        });
+
+        submitRatingBtn.addEventListener('click', async () => {
+            if (!selectedRating) {
+                ratingStatus.textContent = currentLang === 'ar'
+                    ? 'يرجى اختيار عدد النجوم أولاً (من 1 إلى 5).'
+                    : 'Please select a star rating first (1 to 5).';
+                return;
+            }
+
+            submitRatingBtn.disabled = true;
+            ratingStatus.textContent = currentLang === 'ar'
+                ? 'جاري إرسال التقييم...'
+                : 'Submitting rating...';
+
+            try {
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        rating: selectedRating,
+                        percentage: `${selectedRating * 20}%`,
+                        submittedAt: new Date().toISOString()
+                    })
+                });
+
+                if (res.ok) {
+                    ratingStatus.textContent = currentLang === 'ar'
+                        ? `تم إرسال تقييمك (${selectedRating} / 5) بنجاح. شكراً لمشاركتك!`
+                        : `Your rating (${selectedRating} / 5) has been submitted. Thank you!`;
+                } else {
+                    throw new Error('Request failed');
+                }
+            } catch (err) {
+                ratingStatus.textContent = currentLang === 'ar'
+                    ? 'تعذر إرسال التقييم حالياً، تحقق من الاتصال أو من تفعيل النموذج في Formspree.'
+                    : 'Unable to submit rating right now. Check your connection or Formspree status.';
+            } finally {
+                submitRatingBtn.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
