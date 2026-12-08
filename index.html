@@ -1,888 +1,737 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الثانوية الصناعية الثالثة في دمشق</title>
-    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #1e222b;
-            --bg-image: url('ccb1128d1c6e892e500219d88d87f25f.jpg');
-            --card-bg: rgba(30, 35, 45, 0.92);
-            --text-color: #f0f4f8;
-            --text-secondary: #a0aec0;
-            --accent-color: #d4af37;
-            --accent-hover: #ffd700;
-            --header-bg: rgba(20, 24, 33, 0.95);
-            --border-color: rgba(212, 175, 55, 0.4);
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            --btn-bg: #2d3748;
-            --btn-hover: #4a5568;
-            --ticker-bg: rgba(212, 175, 55, 0.15);
-            --ruqaa-font: 'Aref Ruqaa', 'Cairo', serif;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #0c0d10;
-            --bg-image: url('6e9545d912bbbfb75fe02178342c7f9c.jpg');
-            --card-bg: rgba(18, 20, 26, 0.92);
-            --text-color: #e2e8f0;
-            --text-secondary: #8c9bae;
-            --accent-color: #ffd700;
-            --accent-hover: #ffffff;
-            --header-bg: rgba(12, 13, 16, 0.95);
-            --border-color: rgba(255, 215, 0, 0.3);
-            --shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
-            --btn-bg: #1e212b;
-            --btn-hover: #2d3242;
-            --ticker-bg: rgba(255, 215, 0, 0.1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, transform 0.35s ease;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            background-image: var(--bg-image);
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-color);
-            line-height: 1.8;
-            min-height: 100vh;
-        }
-
-        .ruqaa-title {
-            font-family: var(--ruqaa-font);
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        /* Header & Controls */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: var(--header-bg);
-            backdrop-filter: blur(15px);
-            border-bottom: 2px solid var(--border-color);
-            padding: 14px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-        }
-
-        .brand-title {
-            font-family: var(--ruqaa-font);
-            font-weight: 700;
-            font-size: 1.55rem;
-            color: var(--accent-color);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-        }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .circle-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 2px solid var(--accent-color);
-            background: var(--btn-bg);
-            color: var(--text-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 1rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            outline: none;
-            position: relative;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .circle-btn:hover {
-            background: var(--accent-color);
-            color: #000;
-            transform: scale(1.08);
-            border-color: #fff;
-        }
-
-        .circle-btn:active {
-            transform: scale(0.94);
-        }
-
-        #themeIcon {
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-        }
-
-        .theme-spin #themeIcon {
-            transform: rotate(360deg) scale(1.15);
-        }
-
-        .circle-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        /* Navigation Drawer */
-        .nav-menu {
-            position: fixed;
-            top: 81px;
-            right: -300px;
-            width: 280px;
-            height: calc(100vh - 81px);
-            background: var(--header-bg);
-            backdrop-filter: blur(20px);
-            border-left: 2px solid var(--border-color);
-            padding: 30px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            transition: right 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
-            z-index: 999;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.7);
-        }
-
-        [dir="ltr"] .nav-menu {
-            right: auto;
-            left: -300px;
-            border-left: none;
-            border-right: 2px solid var(--border-color);
-            box-shadow: 10px 0 30px rgba(0,0,0,0.7);
-            transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
-        }
-
-        .nav-menu.open {
-            right: 0;
-        }
-
-        [dir="ltr"] .nav-menu.open {
-            left: 0;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 700;
-            font-size: 1.1rem;
-            padding: 15px 20px;
-            border-radius: 15px;
-            background: var(--btn-bg);
-            border: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .nav-menu a:hover {
-            background: var(--accent-color);
-            color: #000;
-            border-color: transparent;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 75px 20px 60px;
-            background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 100%);
-        }
-
-        .hero-box {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 32px 24px;
-            border-radius: 26px;
-            background: rgba(12, 14, 20, 0.48);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
-        }
-
-        .hero-line-main {
-            font-family: var(--ruqaa-font);
-            font-size: 3.2rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95);
-            line-height: 1.35;
-            margin-bottom: 6px;
-        }
-
-        .hero-line-sub {
-            font-family: var(--ruqaa-font);
-            font-size: 2.7rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95);
-            line-height: 1.35;
-            margin-bottom: 8px;
-        }
-
-        .hero-line-city {
-            font-family: var(--ruqaa-font);
-            font-size: 2rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.95);
-            line-height: 1.4;
-        }
-
-        /* Main Container & Cards */
-        .container {
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 30px 20px 80px;
-            display: flex;
-            flex-direction: column;
-            gap: 35px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(15px);
-            border-radius: 25px;
-            border-top: 5px solid var(--accent-color);
-            border: 1px solid var(--border-color);
-            padding: 35px 30px;
-            box-shadow: var(--shadow);
-        }
-
-        .card h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        .card p {
-            color: var(--text-secondary);
-            font-size: 1.15rem;
-            margin-bottom: 18px;
-        }
-
-        /* Moving News Ticker Box */
-        .news-ticker-container {
-            background: var(--ticker-bg);
-            border: 2px solid var(--accent-color);
-            border-radius: 18px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .ticker-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            animation: marquee 18s linear infinite;
-            white-space: nowrap;
-        }
-
-        .ticker-wrapper:hover {
-            animation-play-state: paused;
-        }
-
-        .news-badge {
-            background: var(--accent-color);
-            color: #000;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-
-        .news-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            cursor: pointer;
-            padding: 8px 18px;
-            border-radius: 14px;
-            background: var(--btn-bg);
-            border: 1px solid var(--border-color);
-        }
-
-        .news-item:hover {
-            border-color: var(--accent-color);
-        }
-
-        .ticker-thumb {
-            width: 54px;
-            height: 40px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--accent-color);
-            flex-shrink: 0;
-        }
-
-        .news-date {
-            color: var(--accent-color);
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .news-title-text {
-            color: var(--text-color);
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        .archive-trigger-card {
-            text-align: center;
-            padding: 25px;
-            background: var(--btn-bg);
-            border-radius: 18px;
-            border: 1px dashed var(--accent-color);
-        }
-
-        .archive-btn {
-            background: var(--accent-color);
-            color: #000;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 15px;
-            font-weight: 800;
-            font-size: 1.1rem;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .archive-btn:hover {
-            transform: translateY(-3px);
-            background: #fff;
-        }
-
-        /* Latest News Content Block */
-        .news-content-block {
-            margin-top: 25px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-        }
-
-        .news-img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 18px;
-            margin-top: 15px;
-            border: 2px solid var(--border-color);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-            display: block;
-        }
-
-        /* Specializations Accordion */
-        .accordion-item {
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            margin-bottom: 15px;
-            overflow: hidden;
-            background: var(--btn-bg);
-        }
-
-        .accordion-header {
-            width: 100%;
-            padding: 20px 25px;
-            background: transparent;
-            border: none;
-            color: var(--text-color);
-            font-size: 1.25rem;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: inherit;
-        }
-
-        .accordion-header:hover {
-            color: var(--accent-color);
-        }
-
-        .accordion-icon {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            transition: transform 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.04);
-        }
-
-        .accordion-item.active .accordion-icon {
-            transform: rotate(45deg);
-        }
-
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
-            padding: 0 25px;
-            background: var(--card-bg);
-            color: var(--text-secondary);
-        }
-
-        .accordion-item.active .accordion-content {
-            max-height: 400px;
-            padding: 22px 25px;
-            border-top: 1px solid var(--border-color);
-            font-size: 1.1rem;
-        }
-
-        /* Gallery Placeholder */
-        .gallery-placeholder {
-            text-align: center;
-            padding: 60px 20px;
-            background: var(--btn-bg);
-            border: 2px dashed var(--accent-color);
-            border-radius: 18px;
-            color: var(--text-secondary);
-            font-size: 1.4rem;
-            font-weight: 700;
-        }
-
-        /* Contact & Facebook */
-        .contact-list {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 18px 22px;
-            background: var(--btn-bg);
-            border-radius: 18px;
-            border: 1px solid var(--border-color);
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 700;
-            font-size: 1.15rem;
-        }
-
-        .contact-item:hover {
-            border-color: var(--accent-color);
-            background: var(--accent-color);
-            color: #000;
-        }
-
-        .contact-item:hover .fb-badge {
-            background: #ffffff;
-            color: #1877F2;
-        }
-
-        .fb-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #1877F2;
-            color: #fff;
-            flex-shrink: 0;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .fb-badge svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        /* Modal Overlay */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 20px;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .modal-content {
-            background: var(--card-bg);
-            border: 2px solid var(--accent-color);
-            border-radius: 25px;
-            width: 100%;
-            max-width: 800px;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 10px 50px rgba(0,0,0,0.9);
-        }
-
-        .modal-header {
-            padding: 20px 30px;
-            background: var(--header-bg);
-            border-bottom: 2px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-header h3 {
-            color: var(--accent-color);
-            font-size: 1.6rem;
-        }
-
-        .close-modal {
-            background: transparent;
-            border: none;
-            color: var(--text-color);
-            font-size: 2.5rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .close-modal:hover {
-            color: var(--accent-color);
-        }
-
-        .modal-body {
-            padding: 30px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .archive-post {
-            background: var(--btn-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 20px;
-        }
-
-        .archive-post h4 {
-            color: var(--accent-color);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .archive-post p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: var(--header-bg);
-            border-top: 2px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --text: #16202a;
+      --muted: #586575;
+      --primary: #0f5132;
+      --primary-soft: rgba(15, 81, 50, 0.1);
+      --accent: #c59b27;
+      --border: #dde3ea;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e141b;
+      --surface: #161f2a;
+      --surface-alt: #1f2b3a;
+      --text: #eef2f6;
+      --muted: #9fb0c3;
+      --primary: #2ea06c;
+      --primary-soft: rgba(46, 160, 108, 0.15);
+      --accent: #e0b843;
+      --border: #2a394c;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .calligraphy {
+      font-family: 'Aref Ruqaa', serif;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #198754);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-link, .btn {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link:hover, .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      color: #fff;
+      opacity: 0.94;
+    }
+
+    /* Smooth Theme Toggle */
+    .theme-toggle {
+      position: relative;
+      width: 64px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .theme-knob {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      transform: translateX(0);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    html[data-theme="dark"] .theme-knob {
+      transform: translateX(-28px);
+      background: var(--accent);
+      color: #111;
+    }
+
+    /* Hero / Main News */
+    main {
+      padding: 32px 0 64px;
+      display: grid;
+      gap: 36px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 22px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: var(--text);
+    }
+
+    .news-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .detail-box h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .detail-box ul {
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Carousel / Slideshow */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    .carousel {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      aspect-ratio: 16 / 10;
+      max-height: 540px;
+      width: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1015;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--primary);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-btn.prev {
+      right: 14px;
+    }
+
+    .carousel-btn.next {
+      left: 14px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    /* Gallery Preview & View More */
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: var(--surface-alt);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .thumb:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-<body data-theme="dark">
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-badge">⚡</div>
+        <span class="brand-title calligraphy">الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ</span>
+      </a>
 
-    <header>
-        <div class="brand-title" data-ar="الثانوية الصناعية الثالثة" data-en="3rd Industrial High School">الثانوية الصناعية الثالثة</div>
-        <div class="controls">
-            <button class="circle-btn" id="langBtn" onclick="toggleLanguage()" title="تغيير اللغة">EN</button>
-            <button class="circle-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر">
-                <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-            </button>
-            <button class="circle-btn" id="menuBtn" onclick="toggleMenu()" title="القائمة">
-                <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
-            </button>
+      <nav>
+        <a href="#news" class="nav-link">آخر الأخبار</a>
+        <a href="#gallery" class="nav-link">الصور</a>
+        <button type="button" class="nav-link" id="openArchiveBtn">الأرشيف</button>
+        <a href="tel:+963110000000" class="nav-link">اتصال</a>
+        <a href="https://maps.google.com/?q=Damascus,Syria" target="_blank" rel="noopener noreferrer" class="nav-link">الموقع</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تبديل النمط">
+          <span class="theme-knob" id="themeKnob">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Primary News Section -->
+    <section class="hero-card" id="news">
+      <span class="tag">📌 الخبر الرئيسي</span>
+      <h1 class="hero-title calligraphy">احتفالية ذكرى التحرير في الثَّانَوِيَّةِ الصِّنَاعِيَّةِ الثَّالِثَةِ</h1>
+      <p>
+        أقامت إدارة المدرسة والهيئة التعليمية والطلاب احتفالية مميزة في باحة المدرسة بمناسبة ذكرى التحرير، تخللها رفع العلم، كلمات ترحيبية وتوجيهية، وفقرات طلابية وتكريمية في أجواء وطنية حماسية.
+      </p>
+
+      <div class="news-details">
+        <div class="detail-box">
+          <h3>الضيوف والمتحدثون</h3>
+          <ul>
+            <li>الكادر الإداري والتدريسي في المدرسة.</li>
+            <li>المتحدثون والضيوف المشاركون في فقرات الكلمات والتوجيه.</li>
+            <li>الطلاب المشاركون في تقديم الفقرات ورفع العلم.</li>
+          </ul>
         </div>
-    </header>
-
-    <nav class="nav-menu" id="navMenu">
-        <a href="#news" onclick="toggleMenu()" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</a>
-        <a href="#about" onclick="toggleMenu()" data-ar="من نحن" data-en="About Us">من نحن</a>
-        <a href="#specs" onclick="toggleMenu()" data-ar="الاختصاصات" data-en="Specializations">الاختصاصات</a>
-        <a href="#gallery" onclick="toggleMenu()" data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</a>
-        <a href="#contact" onclick="toggleMenu()" data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</a>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-box">
-            <div class="hero-line-main" data-ar="الثانوية الصناعية" data-en="The Industrial High School">الثانوية الصناعية</div>
-            <div class="hero-line-sub" data-ar="الثالثة" data-en="The Third">الثالثة</div>
-            <div class="hero-line-city" data-ar="(في دمشق)" data-en="(In Damascus)">(في دمشق)</div>
+        <div class="detail-box">
+          <h3>أبرز فقرات البرنامج</h3>
+          <ul>
+            <li>اصطفاف الطلاب والهيئة التعليمية في ساحة المدرسة ورفع العلم.</li>
+            <li>إلقاء الكلمات الرئيسية من المنصة.</li>
+            <li>توثيق اللحظات الجماعية والتكريمية للطلاب.</li>
+          </ul>
         </div>
+      </div>
+
+      <!-- News Sliding Carousel (Starts on image #1) -->
+      <div>
+        <div class="section-head">
+          <h2 class="section-title calligraphy">ألبوم صور آخر الأخبار</h2>
+          <span id="slideCounter" style="color: var(--muted); font-size: 0.9rem;"></span>
+        </div>
+
+        <div class="carousel" id="newsCarousel">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="الصورة السابقة">❯</button>
+          <button type="button" class="carousel-btn next" id="nextSlide" aria-label="الصورة التالية">❮</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
     </section>
 
-    <main class="container">
-        <!-- 1. قسم آخر الأخبار المحدث -->
-        <section class="card" id="news">
-            <h2 data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</h2>
-            
-            <!-- شريط الأخبار المتحرك مع الصورة -->
-            <div class="news-ticker-container">
-                <div class="ticker-wrapper">
-                    <span class="news-badge" data-ar="جديد" data-en="New">جديد</span>
-                    <div class="news-item" onclick="document.querySelector('.news-content-block').scrollIntoView({behavior: 'smooth'})">
-                        <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="ticker-thumb">
-                        <span class="news-date">6 ديسمبر</span>
-                        <span class="news-title-text" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</span>
-                    </div>
-                </div>
-            </div>
+    <!-- Gallery Section (Auto-populated from News images without duplicates) -->
+    <section class="gallery-card" id="gallery">
+      <div class="section-head">
+        <h2 class="section-title calligraphy">معرض الصور</h2>
+        <button type="button" class="btn btn-primary" id="viewMoreGalleryBtn">عرض المزيد</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        يتم تحديث معرض الصور تلقائياً من صور آخر الأخبار مع استبعاد التكرار.
+      </p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </main>
 
-            <!-- زر فتح أرشيف الأخبار -->
-            <div class="archive-trigger-card">
-                <button class="archive-btn" onclick="openArchiveModal()" data-ar="عرض أرشيف الأخبار والذكريات" data-en="View News & Memories Archive">عرض أرشيف الأخبار والذكريات</button>
-            </div>
-
-            <!-- المنشور الحالي -->
-            <div class="news-content-block">
-                <h3 style="color: var(--accent-color); font-size: 1.4rem; margin-bottom: 10px;" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</h3>
-                <p style="color: var(--accent-color); font-weight: 700; margin-bottom: 10px;">6 ديسمبر</p>
-                <p data-ar="دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق." 
-                   data-en="Invitation to attend the Liberation Anniversary Ceremony at the Third Industrial High School in Damascus.">
-                   دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق.
-                </p>
-                <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="news-img">
-            </div>
-        </section>
-
-        <!-- 2. قسم من نحن -->
-        <section class="card" id="about">
-            <h2 data-ar="من نحن" data-en="About Us">من نحن</h2>
-            <p data-ar="تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا)." 
-               data-en="The Third Industrial High School in Damascus is a prestigious educational institution and one of the oldest vocational schools in the capital. We feature an expert teaching staff and advanced laboratories qualifying students from 10th grade up to the Vocational Baccalaureate.">
-               تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا).
-            </p>
-        </section>
-
-        <!-- 3. قسم الاختصاصات الستة الكامل -->
-        <section class="card" id="specs">
-            <h2 data-ar="الاختصاصات المهنية" data-en="Vocational Specializations">الاختصاصات المهنية</h2>
-            
-            <!-- 1. التقنيات الإلكترونية -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="التقنيات الإلكترونية" data-en="Electronic Technologies">التقنيات الإلكترونية</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="دراسة نظرية وتطبيقية للدارات والأجهزة الإلكترونية، أنظمة التحكم، الاتصالات، والهوائيات، لتأهيل الطلاب في مجال الصيانة والأنظمة الذكية." 
-                       data-en="Theoretical and practical study of electronic circuits and devices, control systems, communications, and antennas, qualifying students in maintenance and smart systems.">
-                       دراسة نظرية وتطبيقية للدارات والأجهزة الإلكترونية، أنظمة التحكم، الاتصالات، والهوائيات، لتأهيل الطلاب في مجال الصيانة والأنظمة الذكية.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 2. التقنيات الكهربائية -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="التقنيات الكهربائية" data-en="Electrical Technologies">التقنيات الكهربائية</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="يركز على تأسيس وصيانة الشبكات الكهربائية، المحركات، الآلات الصناعية، والتمديدات الكهربائية بمختلف أنواعها." 
-                       data-en="Focuses on establishing and maintaining electrical networks, motors, industrial machines, and various types of electrical installations.">
-                       يركز على تأسيس وصيانة الشبكات الكهربائية، المحركات، الآلات الصناعية، والتمديدات الكهربائية بمختلف أنواعها.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 3. التبريد والتكييف -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="التبريد والتكييف" data-en="Refrigeration & Air Conditioning">التبريد والتكييف</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="تعليم أساسيات صيانة وتركيب أنظمة التبريد المنزلية والتجارية، بالإضافة إلى دارات التكييف المركزية والأنظمة الحرارية." 
-                       data-en="Teaching the fundamentals of maintaining and installing domestic and commercial refrigeration systems, in addition to central air conditioning circuits and thermal systems.">
-                       تعليم أساسيات صيانة وتركيب أنظمة التبريد المنزلية والتجارية، بالإضافة إلى دارات التكييف المركزية والأنظمة الحرارية.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 4. النجارة -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="النجارة" data-en="Carpentry">النجارة</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="تدريب الطلاب على فنون النجارة، تصنيع الأثاث والقطع الخشبية، واستخدام المعدات اليدوية والآلية الحديثة في النجارة." 
-                       data-en="Training students in the art of carpentry, manufacturing furniture and wooden pieces, and using modern hand and power tools in carpentry.">
-                       تدريب الطلاب على فنون النجارة، تصنيع الأثاث والقطع الخشبية، واستخدام المعدات اليدوية والآلية الحديثة في النجارة.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 5. الميكانيك -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="الميكانيك العام" data-en="General Mechanics">الميكانيك العام</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="يركز على تعليم أساسيات صيانة وتشغيل الآلات الصناعية، المحركات، وعمليات التجميع والتشكيل الميكانيكي." 
-                       data-en="Focuses on teaching the fundamentals of maintaining and operating industrial machinery, engines, and mechanical assembly and forming processes.">
-                       يركز على تعليم أساسيات صيانة وتشغيل الآلات الصناعية، المحركات، وعمليات التجميع والتشكيل الميكانيكي.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 6. الخراطة -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">
-                    <span data-ar="الخراطة والتشكيل المعدني" data-en="Turning & Metal Forming">الخراطة والتشكيل المعدني</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-content">
-                    <p data-ar="تعليم فنون تشغيل المعادن بدقة باستخدام المخارط والمعدات الصناعية، وتشكيل القطع المعدنية وفق المخططات الهندسية." 
-                       data-en="Teaching the art of precision metalworking using lathes and industrial equipment, and forming metal parts according to engineering blueprints.">
-                       تعليم فنون تشغيل المعادن بدقة باستخدام المخارط والمعدات الصناعية، وتشكيل القطع المعدنية وفق المخططات الهندسية.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. قسم الصور (المعرض) -->
-        <section class="card" id="gallery">
-            <h2 data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</h2>
-            <div class="gallery-placeholder" data-ar="لا يوجد صور" data-en="No photos available">
-                لا يوجد صور
-            </div>
-        </section>
-
-        <!-- 5. قسم التواصل وصفحة الفيسبوك الرسمية -->
-        <section class="card" id="contact">
-            <h2 data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</h2>
-            <div class="contact-list">
-                <a href="https://maps.google.com/?q=33.5138,36.2765" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <span>📍</span>
-                    <span data-ar="الموقع: دمشق - سوريا (فتح على خرائط جوجل)" data-en="Location: Damascus - Syria (Open in Google Maps)">الموقع: دمشق - سوريا (فتح على خرائط جوجل)</span>
-                </a>
-                <a href="tel:0116133150" class="contact-item">
-                    <span>📞</span>
-                    <span data-ar="هاتف المدرسة: 0116133150" data-en="School Phone: 0116133150">هاتف المدرسة: 0116133150</span>
-                </a>
-                <a href="https://www.facebook.com/share/1JcoJ7gUj2/" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <span class="fb-badge" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-                    </span>
-                    <span data-ar="صفحة الفيسبوك الرسمية للمدرسة" data-en="Official School Facebook Page">صفحة الفيسبوك الرسمية للمدرسة</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- النافذة المنبثقة لأرشيف الأخبار (الميموري) -->
-    <div class="modal-overlay" id="archiveModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 data-ar="أرشيف الأخبار والذكريات" data-en="News & Memories Archive">أرشيف الأخبار والذكريات</h3>
-                <button class="close-modal" onclick="closeArchiveModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="archive-post">
-                    <h4>6 ديسمبر</h4>
-                    <p data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</p>
-                </div>
-            </div>
-        </div>
+  <!-- Archive Modal (6th December Invitation moved here) -->
+  <div class="modal-backdrop" id="archiveModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.4rem;">أرشيف المنشورات السابقة</h3>
+        <button type="button" class="close-btn" id="closeArchiveBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <article style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
+        <span class="tag" style="margin-bottom: 8px;">6 ديسمبر — دعوة مؤرشفة</span>
+        <h4 style="margin-bottom: 6px;">دعوة لحضور فعالية 6 ديسمبر</h4>
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          تم نقل منشور الدعوة الخاص بيوم 6 ديسمبر إلى الأرشيف بعد اعتماد منشور ذكرى التحرير كخبر رئيسي على الصفحة.
+        </p>
+      </article>
     </div>
+  </div>
 
-    <footer>
-        <p data-ar="© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة" data-en="© 2026 Third Industrial High School in Damascus - All Rights Reserved">© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة</p>
-    </footer>
+  <!-- Full Gallery Modal -->
+  <div class="modal-backdrop" id="fullGalleryModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.4rem;">جميع صور الحفل</h3>
+        <button type="button" class="close-btn" id="closeFullGalleryBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="gallery-grid" id="fullGalleryGrid"></div>
+    </div>
+  </div>
 
-    <script>
-        document.querySelectorAll('.accordion-header').forEach(button => {
-            button.addEventListener('click', () => {
-                const item = button.parentElement;
-                const isActive = item.classList.contains('active');
-                
-                document.querySelectorAll('.accordion-item').forEach(el => {
-                    el.classList.remove('active');
-                });
+  <footer>
+    الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ — جميع الحقوق محفوظة
+  </footer>
 
-                if (!isActive) {
-                    item.classList.add('active');
-                }
-            });
-        });
+  <script>
+    // Unique images from the event news (duplicates removed)
+    const rawNewsImages = [
+      { src: "1000225299.jpg", title: "صورة 1 — كلمة من المنصة" },
+      { src: "1000225293.jpg", title: "صورة 2 — متابعة الفقرات على المنصة" },
+      { src: "1000225288.jpg", title: "صورة 3 — رفع العلم في ساحة المدرسة" },
+      { src: "1000225289.jpg", title: "صورة 4 — حضور الكادر والمدعوين" },
+      { src: "1000225291.jpg", title: "صورة 5 — اصطفاف الهيئة التعليمية والطلاب" },
+      { src: "1000225292.jpg", title: "صورة 6 — مشهد من الطابور والاحتفال" },
+      { src: "1000225295.jpg", title: "صورة 7 — مشاركة الطلاب والكادر" },
+      { src: "1000225297.jpg", title: "صورة 8 — توثيق من ساحة المدرسة" },
+      { src: "1000225296.jpg", title: "صورة 9 — لقطة جماعية أمام المبنى" },
+      { src: "1000225294_2.jpg", title: "صورة 10 — لقطة جماعية مع الطلاب" },
+      { src: "1000225301.jpg", title: "صورة 11 — تكريم وصورة جماعية على المنصة" }
+    ];
 
-        let isDark = true;
-        function toggleTheme() {
-            const btn = document.getElementById('themeBtn');
-            btn.classList.remove('theme-spin');
-            void btn.offsetWidth;
-            btn.classList.add('theme-spin');
+    // Rule: deduplicate images and feed News -> Gallery automatically
+    function getUniqueImages(items) {
+      const seen = new Set();
+      return items.filter((item) => {
+        if (seen.has(item.src)) return false;
+        seen.add(item.src);
+        return true;
+      });
+    }
 
-            isDark = !isDark;
-            document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
-            const icon = document.getElementById('themeIcon');
-            if (isDark) {
-                icon.innerHTML = '<path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
-            } else {
-                icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
-            }
+    const newsImages = getUniqueImages(rawNewsImages);
+    const galleryImages = [...newsImages]; // Auto-sync rule
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeKnob = document.getElementById("themeKnob");
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeKnob.textContent = theme === "dark" ? "🌙" : "☀️";
+      localStorage.setItem("school-theme", theme);
+    }
+
+    applyTheme(localStorage.getItem("school-theme") || "light");
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Carousel logic (starts at index 0, loops seamlessly)
+    const track = document.getElementById("carouselTrack");
+    const dotsWrap = document.getElementById("carouselDots");
+    const counterEl = document.getElementById("slideCounter");
+    let currentIndex = 0;
+
+    function renderCarousel() {
+      track.innerHTML = newsImages
+        .map(
+          (img) => `
+          <div class="slide">
+            <img src="${img.src}" alt="${img.title}" loading="lazy" />
+            <span class="slide-caption">${img.title}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      dotsWrap.innerHTML = newsImages
+        .map(
+          (_, idx) =>
+            `<button type="button" class="dot ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="الانتقال إلى الصورة ${idx + 1}"></button>`
+        )
+        .join("");
+
+      dotsWrap.querySelectorAll(".dot").forEach((dot) => {
+        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.idx)));
+      });
+
+      updateCarousel();
+    }
+
+    function updateCarousel() {
+      // RTL translateX positive shifts slides to the right
+      track.style.transform = `translateX(${currentIndex * 100}%)`;
+      counterEl.textContent = `الصورة ${currentIndex + 1} من ${newsImages.length}`;
+      dotsWrap.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      const total = newsImages.length;
+      currentIndex = ((index % total) + total) % total;
+      updateCarousel();
+    }
+
+    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentIndex + 1));
+    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentIndex - 1));
+
+    // Swipe support on touch devices
+    let touchStartX = 0;
+    const carouselEl = document.getElementById("newsCarousel");
+    carouselEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselEl.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          goToSlide(currentIndex + 1);
+        } else {
+          goToSlide(currentIndex - 1);
         }
+      }
+    }, { passive: true });
 
-        let currentLang = 'ar';
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'ع';
+    // Gallery preview & full modal
+    const galleryGrid = document.getElementById("galleryGrid");
+    const fullGalleryGrid = document.getElementById("fullGalleryGrid");
 
-            document.querySelectorAll('[data-ar]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-        }
+    function renderGalleries() {
+      const previewItems = galleryImages.slice(0, 4);
+      galleryGrid.innerHTML = previewItems
+        .map(
+          (img, idx) => `
+          <div class="thumb" onclick="openSlideFromGallery(${idx})">
+            <img src="${img.src}" alt="${img.title}" loading="lazy" />
+          </div>
+        `
+        )
+        .join("");
 
-        function toggleMenu() {
-            document.getElementById('navMenu').classList.toggle('open');
-        }
+      fullGalleryGrid.innerHTML = galleryImages
+        .map(
+          (img, idx) => `
+          <div class="thumb" onclick="openSlideFromGallery(${idx})">
+            <img src="${img.src}" alt="${img.title}" loading="lazy" />
+          </div>
+        `
+        )
+        .join("");
+    }
 
-        const archiveModal = document.getElementById('archiveModal');
-        function openArchiveModal() {
-            archiveModal.classList.add('open');
-        }
-        function closeArchiveModal() {
-            archiveModal.classList.remove('open');
-        }
+    window.openSlideFromGallery = function (idx) {
+      closeModal(fullGalleryModal);
+      goToSlide(idx);
+      document.getElementById("newsCarousel").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
 
-        window.onclick = function(event) {
-            if (event.target == archiveModal) {
-                closeArchiveModal();
-            }
-        }
-    </script>
+    // Modals
+    const archiveModal = document.getElementById("archiveModal");
+    const fullGalleryModal = document.getElementById("fullGalleryModal");
+
+    function openModal(modal) {
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openArchiveBtn").addEventListener("click", () => openModal(archiveModal));
+    document.getElementById("closeArchiveBtn").addEventListener("click", () => closeModal(archiveModal));
+    document.getElementById("viewMoreGalleryBtn").addEventListener("click", () => openModal(fullGalleryModal));
+    document.getElementById("closeFullGalleryBtn").addEventListener("click", () => closeModal(fullGalleryModal));
+
+    [archiveModal, fullGalleryModal].forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    renderCarousel();
+    renderGalleries();
+  </script>
 </body>
 </html>
