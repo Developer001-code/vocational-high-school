@@ -1,720 +1,522 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الثانوية الصناعية الثالثة في دمشق</title>
-<!-- خطوط عربية فخمة ومزخرفة -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الثانوية الصناعية الثالثة في دمشق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --bg-image: url('ccb1128d1c6e892e500219d88d87f25f.jpg');
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-color: #1a202c;
+            --text-secondary: #4a5568;
+            --accent-color: #d4af37;
+            --accent-hover: #b5952f;
+            --header-bg: rgba(255, 255, 255, 0.88);
+            --border-color: rgba(212, 175, 55, 0.35);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --btn-bg: #edf2f7;
+            --btn-hover: #e2e8f0;
+        }
 
-<style>
-:root {
-/* الوضع النهاري /
---bg-overlay: rgba(255, 255, 255, 0.88);
---bg-image: url('day-bg.jpg'); / ضع اسم صورة الخلفية النهارية هنا */
---text-primary: #1a1a1a;
---text-secondary: #4a4a4a;
---card-bg: rgba(255, 255, 255, 0.92);
---border-color: rgba(212, 175, 55, 0.4);
---gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
---gold-solid: #b8860b;
---emblem-color: #b8860b;
---shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
---header-bg: rgba(255, 255, 255, 0.95);
-}
+        [data-theme="dark"] {
+            --bg-color: #0d0f12;
+            --bg-image: url('6e9545d912bbbfb75fe02178342c7f9c.jpg');
+            --card-bg: rgba(22, 26, 33, 0.92);
+            --text-color: #f7fafc;
+            --text-secondary: #cbd5e0;
+            --accent-color: #f1c40f;
+            --accent-hover: #d4ac0d;
+            --header-bg: rgba(15, 18, 24, 0.88);
+            --border-color: rgba(241, 196, 15, 0.3);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+            --btn-bg: #2d3748;
+            --btn-hover: #4a5568;
+        }
 
-[data-theme="dark"] {
-/* الوضع الليلي /
---bg-overlay: rgba(12, 14, 18, 0.88);
---bg-image: url('night-bg.jpg'); / ضع اسم صورة الخلفية الليلية هنا */
---text-primary: #f5f5f5;
---text-secondary: #cccccc;
---card-bg: rgba(24, 28, 36, 0.9);
---border-color: rgba(212, 175, 55, 0.5);
---gold-solid: #ffd700;
---emblem-color: #ffffff;
---shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
---header-bg: rgba(15, 18, 24, 0.95);
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
 
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-}
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
 
-body {
-font-family: 'Cairo', sans-serif;
-background-color: #111;
-background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
-color: var(--text-primary);
-min-height: 100vh;
-overflow-x: hidden;
-}
+        /* Header & Controls */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-/* الشريط العلوي */
-header {
-position: fixed;
-top: 0;
-left: 0;
-right: 0;
-height: 75px;
-background: var(--header-bg);
-backdrop-filter: blur(10px);
-border-bottom: 1px solid var(--border-color);
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 0 5%;
-z-index: 1000;
-box-shadow: var(--shadow);
-}
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+        }
 
-/* أزرار اليسار: الثلاث خطوط + الوضع الليلي + اللغة /
-.header-controls {
-display: flex;
-align-items: center;
-gap: 12px;
-direction: ltr; / لضمان الترتيب من اليسار لليمين دائماً */
-}
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-.icon-btn {
-background: transparent;
-border: 1.5px solid var(--gold-solid);
-color: var(--text-primary);
-width: 42px;
-height: 42px;
-border-radius: 10px;
-cursor: pointer;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 700;
-font-size: 1rem;
-transition: all 0.3s ease;
-}
+        .circle-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--btn-bg);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            outline: none;
+        }
 
-.icon-btn:hover {
-background: var(--gold-solid);
-color: #000;
-transform: translateY(-2px);
-}
+        .circle-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+            transform: translateY(-2px);
+        }
 
-/* الشعار السوري أقصى اليمين */
-.syrian-emblem {
-display: flex;
-align-items: center;
-gap: 10px;
-color: var(--emblem-color);
-}
+        .circle-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
 
-.syrian-emblem svg {
-width: 48px;
-height: 48px;
-fill: var(--emblem-color);
-transition: fill 0.4s ease, transform 0.4s ease;
-}
+        /* Navigation Drawer */
+        .nav-menu {
+            position: fixed;
+            top: 67px;
+            right: -280px;
+            width: 260px;
+            height: calc(100vh - 67px);
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-left: 1px solid var(--border-color);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+        }
 
-.syrian-emblem:hover svg {
-transform: scale(1.08);
-}
+        [dir="ltr"] .nav-menu {
+            right: auto;
+            left: -280px;
+            border-left: none;
+            border-right: 1px solid var(--border-color);
+            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-/* القائمة الجانبية المنسدلة */
-.side-menu {
-position: fixed;
-top: 75px;
-left: -300px;
-width: 270px;
-height: calc(100vh - 75px);
-background: var(--header-bg);
-backdrop-filter: blur(15px);
-border-right: 1px solid var(--border-color);
-padding: 30px 20px;
-display: flex;
-flex-direction: column;
-gap: 15px;
-transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-z-index: 999;
-}
+        .nav-menu.open {
+            right: 0;
+        }
 
-.side-menu.active {
-left: 0;
-}
+        [dir="ltr"] .nav-menu.open {
+            left: 0;
+        }
 
-.side-menu a, .side-menu button {
-text-decoration: none;
-color: var(--text-primary);
-font-size: 1.15rem;
-font-weight: 700;
-padding: 12px 18px;
-border-radius: 10px;
-border: 1px solid transparent;
-background: transparent;
-text-align: start;
-cursor: pointer;
-font-family: inherit;
-transition: all 0.3s ease;
-}
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 12px;
+            background: var(--btn-bg);
+        }
 
-.side-menu a:hover, .side-menu button:hover {
-border-color: var(--gold-solid);
-background: rgba(212, 175, 55, 0.15);
-color: var(--gold-solid);
-padding-inline-start: 25px;
-}
+        .nav-menu a:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
 
-/* القسم الرئيسي والعنوان المزخرف */
-.hero {
-padding: 140px 5% 60px;
-text-align: center;
-animation: fadeInDown 1s ease-out;
-}
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 35px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 100%);
+        }
 
-.main-title {
-font-family: 'Amiri', serif;
-font-size: clamp(2.6rem, 6vw, 4.8rem);
-font-weight: 700;
-background: var(--gold-gradient);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-filter: drop-shadow(0 4px 12px rgba(184, 134, 11, 0.35));
-margin-bottom: 10px;
-letter-spacing: 1px;
-line-height: 1.3;
-}
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #f1c40f;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            margin-bottom: 8px;
+        }
 
-.sub-title {
-font-size: clamp(1.3rem, 3vw, 2rem);
-color: var(--gold-solid);
-font-weight: 700;
-margin-bottom: 25px;
-}
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
 
-/* تنسيق البطاقات والأقسام */
-.container {
-max-width: 1100px;
-margin: 0 auto;
-padding: 0 20px 60px;
-display: flex;
-flex-direction: column;
-gap: 40px;
-}
+        /* Main Container & Cards */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
 
-.section-card {
-background: var(--card-bg);
-border: 1px solid var(--border-color);
-border-radius: 20px;
-padding: 35px;
-box-shadow: var(--shadow);
-position: relative;
-overflow: hidden;
-animation: fadeInUp 0.8s ease-out;
-}
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border-top: 4px solid var(--accent-color);
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+        }
 
-.section-card::before {
-content: '';
-position: absolute;
-top: 0;
-right: 0;
-left: 0;
-height: 4px;
-background: var(--gold-gradient);
-}
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-.section-title {
-font-size: 1.8rem;
-color: var(--gold-solid);
-margin-bottom: 20px;
-display: flex;
-align-items: center;
-gap: 10px;
-border-bottom: 1px solid var(--border-color);
-padding-bottom: 10px;
-}
+        .card p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+        }
 
-.about-text {
-font-size: 1.15rem;
-line-height: 1.9;
-color: var(--text-primary);
-margin-bottom: 15px;
-}
+        /* Latest News Image */
+        .news-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-top: 12px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
 
-/* قسم الاختصاصات */
-.specs-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-gap: 20px;
-margin-top: 15px;
-}
+        /* Specializations Accordion */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: var(--btn-bg);
+        }
 
-.spec-item {
-border: 1px solid var(--border-color);
-border-radius: 14px;
-padding: 20px;
-text-align: center;
-background: rgba(212, 175, 55, 0.05);
-transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        .accordion-header {
+            width: 100%;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: inherit;
+        }
 
-.spec-item:hover {
-transform: translateY(-5px);
-box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
-}
+        .accordion-header:hover {
+            color: var(--accent-color);
+        }
 
-.spec-item h3 {
-color: var(--gold-solid);
-font-size: 1.25rem;
-}
+        .accordion-icon {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            transition: transform 0.3s ease;
+        }
 
-/* قسم الصور */
-.empty-gallery {
-text-align: center;
-padding: 40px 20px;
-border: 2px dashed var(--border-color);
-border-radius: 15px;
-color: var(--text-secondary);
-font-size: 1.2rem;
-font-weight: 600;
-}
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
 
-/* قسم آخر الأخبار */
-.news-preview {
-display: flex;
-flex-direction: column;
-gap: 15px;
-}
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 20px;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+        }
 
-.news-ticker-box {
-background: rgba(212, 175, 55, 0.1);
-border-right: 4px solid var(--gold-solid);
-padding: 15px 20px;
-border-radius: 10px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 15px;
-}
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+        }
 
-.gold-btn {
-background: var(--gold-gradient);
-color: #111;
-border: none;
-padding: 12px 24px;
-border-radius: 10px;
-font-weight: 800;
-font-size: 1rem;
-cursor: pointer;
-font-family: inherit;
-box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
-transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        /* Contact & Facebook */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
 
-.gold-btn:hover {
-transform: translateY(-2px);
-box-shadow: 0 6px 20px rgba(184, 134, 11, 0.5);
-}
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--btn-bg);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+        }
 
-/* قسم تواصل معنا */
-.contact-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-gap: 20px;
-}
+        .contact-item:hover {
+            border: 1px solid var(--accent-color);
+        }
 
-.contact-card {
-display: flex;
-align-items: center;
-gap: 15px;
-padding: 20px;
-border: 1px solid var(--border-color);
-border-radius: 14px;
-text-decoration: none;
-color: var(--text-primary);
-background: rgba(212, 175, 55, 0.05);
-transition: all 0.3s ease;
-}
+        .fb-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1877F2;
+            color: #fff;
+            flex-shrink: 0;
+        }
 
-.contact-card:hover {
-border-color: var(--gold-solid);
-transform: translateY(-3px);
-background: rgba(212, 175, 55, 0.12);
-}
+        .fb-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+        }
 
-.contact-icon {
-font-size: 1.8rem;
-color: var(--gold-solid);
-}
-
-/* النافذة المنبثقة لأرشيف الأخبار */
-.modal-overlay {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.75);
-backdrop-filter: blur(6px);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 20px;
-z-index: 2000;
-}
-
-.modal-overlay.active {
-display: flex;
-animation: fadeIn 0.3s ease;
-}
-
-.modal-content {
-background: var(--card-bg);
-border: 1px solid var(--gold-solid);
-border-radius: 20px;
-width: 100%;
-max-width: 750px;
-max-height: 85vh;
-display: flex;
-flex-direction: column;
-overflow: hidden;
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-.modal-header {
-padding: 20px 25px;
-border-bottom: 1px solid var(--border-color);
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-
-.close-modal {
-background: transparent;
-border: none;
-font-size: 1.8rem;
-color: var(--text-primary);
-cursor: pointer;
-}
-
-.modal-body {
-padding: 25px;
-overflow-y: auto;
-display: flex;
-flex-direction: column;
-gap: 20px;
-}
-
-.archive-item {
-border: 1px solid var(--border-color);
-border-radius: 14px;
-padding: 20px;
-background: rgba(212, 175, 55, 0.04);
-}
-
-.archive-item img {
-width: 100%;
-max-height: 300px;
-object-fit: cover;
-border-radius: 10px;
-margin-top: 12px;
-}
-
-.archive-date {
-font-size: 0.85rem;
-color: var(--gold-solid);
-font-weight: 700;
-}
-
-/* الحركات Animations */
-@keyframes fadeInDown {
-from { opacity: 0; transform: translateY(-30px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-from { opacity: 0; transform: translateY(30px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-from { opacity: 0; }
-to { opacity: 1; }
-}
-
-footer {
-text-align: center;
-padding: 25px;
-border-top: 1px solid var(--border-color);
-background: var(--header-bg);
-color: var(--text-secondary);
-font-size: 0.95rem;
-}
-</style>
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--header-bg);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
-<body>
+<body data-theme="dark">
 
-<!-- الشريط العلوي -->
-<header>
-<!-- أقصى اليسار: الثلاث خطوط + الوضع الليلي/النهاري + اللغة -->
-<div class="header-controls">
-<button class="icon-btn" id="menuBtn" title="القائمة">☰</button>
-<button class="icon-btn" id="themeBtn" title="تبديل المظهر">🌙</button>
-<button class="icon-btn" id="langBtn" title="تغيير اللغة">EN</button>
-</div>
+    <header>
+        <div class="brand-title" data-ar="الثانوية الصناعية الثالثة" data-en="3rd Industrial High School">الثانوية الصناعية الثالثة</div>
+        <div class="controls">
+            <button class="circle-btn" id="langBtn" onclick="toggleLanguage()" title="تغيير اللغة">EN</button>
+            <button class="circle-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر">
+                <!-- Sun Icon -->
+                <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+            </button>
+            <button class="circle-btn" id="menuBtn" onclick="toggleMenu()" title="القائمة">
+                <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+        </div>
+    </header>
 
-<!-- أقصى اليمين: الشعار السوري -->
-<div class="syrian-emblem" title="الجمهورية العربية السورية">
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-<!-- رسم مبسط احترافي للعقاب السوري مع الدرع والنجمتين -->
-<path d="M50 8 L54 18 L65 18 L56 24 L59 35 L50 28 L41 35 L44 24 L35 18 L46 18 Z" />
-<path d="M20 35 C10 45, 10 65, 25 78 L35 68 C25 58, 25 48, 32 42 Z" />
-<path d="M80 35 C90 45, 90 65, 75 78 L65 68 C75 58, 75 48, 68 42 Z" />
-<path d="M36 38 L64 38 L64 62 C64 76, 50 86, 50 86 C50 86, 36 76, 36 62 Z" fill="none" stroke="currentColor" stroke-width="4"/>
-<circle cx="50" cy="49" r="3.5" />
-<circle cx="50" cy="63" r="3.5" />
-<path d="M30 88 L70 88 L65 94 L35 94 Z" />
-</svg>
-</div>
-</header>
+    <nav class="nav-menu" id="navMenu">
+        <a href="#news" onclick="toggleMenu()" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</a>
+        <a href="#about" onclick="toggleMenu()" data-ar="من نحن" data-en="About Us">من نحن</a>
+        <a href="#specs" onclick="toggleMenu()" data-ar="الاختصاصات" data-en="Specializations">الاختصاصات</a>
+        <a href="#contact" onclick="toggleMenu()" data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</a>
+    </nav>
 
-<!-- القائمة الجانبية (الثلاث خطوط) -->
-<nav class="side-menu" id="sideMenu">
-<a href="#about" onclick="toggleMenu()" data-i18n="nav_about">من نحن</a>
-<a href="#specializations" onclick="toggleMenu()" data-i18n="nav_specs">الاختصاصات</a>
-<a href="#gallery" onclick="toggleMenu()" data-i18n="nav_gallery">قسم الصور</a>
-<button onclick="openNewsModal(); toggleMenu();" data-i18n="nav_news">آخر الأخبار (الأرشيف)</button>
-<a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">تواصل معنا</a>
-</nav>
+    <section class="hero">
+        <h1 data-ar="الثانوية الصناعية الثالثة" data-en="The Third Industrial High School">الثانوية الصناعية الثالثة</h1>
+        <p data-ar="(في دمشق)" data-en="(In Damascus)">(في دمشق)</p>
+    </section>
 
-<!-- الواجهة والعنوان الرئيسي -->
-<section class="hero">
-<h1 class="main-title" data-i18n="school_name">الثانوية الصناعية الثالثة</h1>
-<div class="sub-title" data-i18n="school_city">(في دمشق)</div>
-</section>
+    <main class="container">
+        <!-- 1. قسم آخر الأخبار أولاً -->
+        <section class="card" id="news">
+            <h2 data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</h2>
+            <p data-ar="تابعوا أحدث الإعلانات والفعاليات والأنشطة المدرسية الخاصة بطلاب الثانوية الصناعية الثالثة في دمشق:" 
+               data-en="Follow the latest announcements, events, and school activities for students of the Third Industrial High School in Damascus:">
+               تابعوا أحدث الإعلانات والفعاليات والأنشطة المدرسية الخاصة بطلاب الثانوية الصناعية الثالثة في دمشق:
+            </p>
+            <img src="FB_IMG_1796749534587.jpg" alt="منشور آخر الأخبار" class="news-img">
+        </section>
 
-<div class="container">
-<!-- قسم من نحن -->
-<section id="about" class="section-card">
-<h2 class="section-title" data-i18n="about_title">من نحن</h2>
-<p class="about-text" data-i18n="about_p1">
-تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا).
-</p>
-<p class="about-text" data-i18n="about_p2">
-التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة نحو الهندسة والتميز المهني، متيحاً لطلابنا أن يكونوا قادة الغد.
-</p>
-</section>
+        <!-- 2. قسم من نحن ثانياً -->
+        <section class="card" id="about">
+            <h2 data-ar="من نحن" data-en="About Us">من نحن</h2>
+            <p data-ar="تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا)." 
+               data-en="The Third Industrial High School in Damascus is a prestigious educational institution and one of the oldest vocational schools in the capital. We feature an expert teaching staff and advanced laboratories qualifying students from 10th grade up to the Vocational Baccalaureate.">
+               تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا).
+            </p>
+            <p data-ar="التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة للعمل المباشر أو متابعة الدراسة في المعاهد التقانية والجامعات الهندسية." 
+               data-en="Industrial education is the foundation for building the future, opening wide doors for direct employment or continuing studies in technical institutes and engineering universities.">
+               التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة للعمل المباشر أو متابعة الدراسة في المعاهد التقانية والجامعات الهندسية.
+            </p>
+        </section>
 
-<!-- قسم الاختصاصات -->
-<section id="specializations" class="section-card">
-<h2 class="section-title" data-i18n="specs_title">الاختصاصات</h2>
-<div class="specs-grid">
-<div class="spec-item">
-<h3>التقنيات الإلكترونية</h3>
-</div>
-<div class="spec-item">
-<h3>التقنيات الكهربائية</h3>
-</div>
-<div class="spec-item">
-<h3>الميكانيك العام والمحركات</h3>
-</div>
-<div class="spec-item">
-<h3>تقنيات الحاسوب والشبكات</h3>
-</div>
-</div>
-</section>
+        <!-- 3. قسم الاختصاصات -->
+        <section class="card" id="specs">
+            <h2 data-ar="الاختصاصات المهنية" data-en="Vocational Specializations">الاختصاصات المهنية</h2>
+            
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="التقنيات الإلكترونية" data-en="Electronic Technologies">التقنيات الإلكترونية</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="يدرس الطالب الدارات الإلكترونية، أنظمة التحكم، الاتصالات، صيانة الأجهزة الذكية والموبايلات، والأنظمة الرقمية الحديثة." 
+                       data-en="Students study electronic circuits, control systems, communications, smart device and mobile maintenance, and modern digital systems.">
+                       يدرس الطالب الدارات الإلكترونية، أنظمة التحكم، الاتصالات، صيانة الأجهزة الذكية والموبايلات، والأنظمة الرقمية الحديثة.
+                    </p>
+                </div>
+            </div>
 
-<!-- قسم الصور (بعد التخصص مباشرة) -->
-<section id="gallery" class="section-card">
-<h2 class="section-title" data-i18n="gallery_title">قسم الصور</h2>
-<div class="empty-gallery" id="galleryContent" data-i18n="no_photos">
-لا يوجد صور
-</div>
-</section>
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="التقنيات الكهربائية" data-en="Electrical Technologies">التقنيات الكهربائية</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="يشمل التمديدات الكهربائية الصناعية والمنزلية، لف المحركات، لوحات التحكم الآلي (PLC)، وأنظمة الطاقة المتجددة." 
+                       data-en="Includes industrial and domestic electrical installations, motor winding, automated control panels (PLC), and renewable energy systems.">
+                       يشمل التمديدات الكهربائية الصناعية والمنزلية، لف المحركات، لوحات التحكم الآلي (PLC)، وأنظمة الطاقة المتجددة.
+                    </p>
+                </div>
+            </div>
 
-<!-- قسم آخر الأخبار -->
-<section id="news" class="section-card">
-<h2 class="section-title" data-i18n="news_title">آخر الأخبار</h2>
-<div class="news-preview">
-<div class="news-ticker-box">
-<span data-i18n="latest_news_sample">أهلاً بكم في الموقع الرسمي للثانوية الصناعية الثالثة في دمشق.</span>
-<button class="gold-btn" onclick="openNewsModal()" data-i18n="view_all_news">عرض كل الأخبار والأرشيف</button>
-</div>
-</div>
-</section>
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="تقنيات الحاسوب والشبكات" data-en="Computer & Network Technologies">تقنيات الحاسوب والشبكات</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="يركز على صيانة الحواسيب، إدارة الشبكات، البرمجة الأساسية، وأنظمة التشغيل." 
+                       data-en="Focuses on computer maintenance, network administration, basic programming, and operating systems.">
+                       يركز على صيانة الحواسيب، إدارة الشبكات، البرمجة الأساسية، وأنظمة التشغيل.
+                    </p>
+                </div>
+            </div>
 
-<!-- قسم تواصل معنا -->
-<section id="contact" class="section-card">
-<h2 class="section-title" data-i18n="contact_title">تواصل معنا</h2>
-<div class="contact-grid">
-<a href="https://www.facebook.com/share/1JcoJ7gUj2/" target="_blank" class="contact-card">
-<span class="contact-icon">📘</span>
-<div>
-<strong data-i18n="fb_label">صفحة الفيسبوك الرسمية</strong>
-<div style="font-size: 0.9rem; color: var(--text-secondary);" data-i18n="fb_sub">اضغط للانتقال إلى الصفحة</div>
-</div>
-</a>
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="الميكانيك العام والتشغيل" data-en="General Mechanics & Machining">الميكانيك العام والتشغيل</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="يتدرب الطلاب على الخراطة، التسوية، اللحام، قراءة المخططات الهندسية، وتشغيل الآلات الصناعية." 
+                       data-en="Students train on turning, milling, welding, reading engineering blueprints, and operating industrial machinery.">
+                       يتدرب الطلاب على الخراطة، التسوية، اللحام، قراءة المخططات الهندسية، وتشغيل الآلات الصناعية.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-<a href="https://maps.app.goo.gl/SsEZTo8VUz5iya697" target="_blank" class="contact-card">
-<span class="contact-icon">📍</span>
-<div>
-<strong data-i18n="map_label">موقع المدرسة على الخريطة</strong>
-<div style="font-size: 0.9rem; color: var(--text-secondary);" data-i18n="map_sub">دمشق - خرائط جوجل</div>
-</div>
-</a>
+        <!-- 4. قسم التواصل وصفحة الفيسبوك الرسمية -->
+        <section class="card" id="contact">
+            <h2 data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</h2>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span data-ar="الموقع: دمشق - سوريا" data-en="Location: Damascus - Syria">الموقع: دمشق - سوريا</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span data-ar="الهاتف: متوفر في أوقات الدوام الرسمي" data-en="Phone: Available during official working hours">الهاتف: متوفر في أوقات الدوام الرسمي</span>
+                </div>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <span class="fb-badge" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    </span>
+                    <span data-ar="صفحة الفيسبوك الرسمية للمدرسة" data-en="Official School Facebook Page">صفحة الفيسبوك الرسمية للمدرسة</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
-<a href="tel:0116133150" class="contact-card">
-<span class="contact-icon">📞</span>
-<div>
-<strong data-i18n="phone_label">هاتف المدرسة</strong>
-<div dir="ltr" style="font-size: 1rem; font-weight: bold; color: var(--gold-solid);">011 613 3150</div>
-</div>
-</a>
-</div>
-</section>
-</div>
+    <footer>
+        <p data-ar="© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة" data-en="© 2026 Third Industrial High School in Damascus - All Rights Reserved">© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة</p>
+    </footer>
 
-<!-- النافذة المنبثقة لأرشيف الأخبار -->
-<div class="modal-overlay" id="newsModal" onclick="closeModalOnBg(event)">
-<div class="modal-content">
-<div class="modal-header">
-<h3 style="color: var(--gold-solid); font-size: 1.5rem;" data-i18n="archive_modal_title">أرشيف الأخبار والفعاليات</h3>
-<button class="close-modal" onclick="closeNewsModal()">×</button>
-</div>
-<div class="modal-body" id="newsArchiveList">
-<!-- مثال لمنشور في الأرشيف - يمكنك تكرار هذا البلوك لإضافة أخبار وصور جديدة مستقبلاً -->
-<div class="archive-item">
-<div class="archive-date">2026</div>
-<h4 style="margin: 8px 0; font-size: 1.2rem;" data-i18n="sample_post_title">انطلاق العام الدراسي الجديد في مخابر الثانوية</h4>
-<p style="color: var(--text-secondary); line-height: 1.7;" data-i18n="sample_post_desc">
-استقبال طلاب الصف العاشر والحادي عشر والبكالوريا في المخابر العملية المجهزة بأحدث التقنيات.
-</p>
-<!-- لإضافة صورة الخبر، أزل التعليق عن السطر التالي وضع رابط الصورة -->
-<!-- <img src="news1.jpg" alt="صورة الخبر"> -->
-</div>
-</div>
-</div>
-</div>
+    <script>
+        // 1. تفعيل الأكورديون للاختصاصات
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // إغلاق جميع العناصر الأخرى
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    el.classList.remove('active');
+                });
 
-<footer>
-<span data-i18n="footer_text">جميع الحقوق محفوظة © الثانوية الصناعية الثالثة في دمشق</span>
-</footer>
+                // فتح العنصر الحالي إذا لم يكن مفتوحاً
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
 
-<script>
-// التحكم بالقائمة الجانبية
-const menuBtn = document.getElementById('menuBtn');
-const sideMenu = document.getElementById('sideMenu');
+        // 2. تبديل الوضع الليلي والنهاري
+        let isDark = true;
+        function toggleTheme() {
+            isDark = !isDark;
+            document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            const icon = document.getElementById('themeIcon');
+            if (isDark) {
+                // أيقونة الشمس للانتقال للنهاري
+                icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
+            } else {
+                // أيقونة القمر للانتقال لليلي
+                icon.innerHTML = '<path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+            }
+        }
 
-function toggleMenu() {
-sideMenu.classList.toggle('active');
-}
-menuBtn.addEventListener('click', toggleMenu);
+        // 3. تبديل اللغة
+        let currentLang = 'ar';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'ع';
 
-// التحكم بالوضع الليلي والنهاري
-const themeBtn = document.getElementById('themeBtn');
-let isDark = false;
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
 
-themeBtn.addEventListener('click', () => {
-isDark = !isDark;
-if (isDark) {
-document.documentElement.setAttribute('data-theme', 'dark');
-themeBtn.textContent = '☀️';
-} else {
-document.documentElement.removeAttribute('data-theme');
-themeBtn.textContent = '🌙';
-}
-});
-
-// التحكم بنافذة أرشيف الأخبار
-const newsModal = document.getElementById('newsModal');
-function openNewsModal() {
-newsModal.classList.add('active');
-}
-function closeNewsModal() {
-newsModal.classList.remove('active');
-}
-function closeModalOnBg(e) {
-if (e.target === newsModal) closeNewsModal();
-}
-
-// نظام الترجمة (عربي / إنجليزي) مع إبقاء التخصصات كما هي
-const translations = {
-ar: {
-nav_about: "من نحن",
-nav_specs: "الاختصاصات",
-nav_gallery: "قسم الصور",
-nav_news: "آخر الأخبار (الأرشيف)",
-nav_contact: "تواصل معنا",
-school_name: "الثانوية الصناعية الثالثة",
-school_city: "(في دمشق)",
-about_title: "من نحن",
-about_p1: "تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا).",
-about_p2: "التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة نحو الهندسة والتميز المهني، متيحاً لطلابنا أن يكونوا قادة الغد.",
-specs_title: "الاختصاصات",
-gallery_title: "قسم الصور",
-no_photos: "لا يوجد صور",
-news_title: "آخر الأخبار",
-latest_news_sample: "أهلاً بكم في الموقع الرسمي للثانوية الصناعية الثالثة في دمشق.",
-view_all_news: "عرض كل الأخبار والأرشيف",
-contact_title: "تواصل معنا",
-fb_label: "صفحة الفيسبوك الرسمية",
-fb_sub: "اضغط للانتقال إلى الصفحة",
-map_label: "موقع المدرسة على الخريطة",
-map_sub: "دمشق - خرائط جوجل",
-phone_label: "هاتف المدرسة",
-archive_modal_title: "أرشيف الأخبار والفعاليات",
-sample_post_title: "انطلاق العام الدراسي الجديد في مخابر الثانوية",
-sample_post_desc: "استقبال طلاب الصف العاشر والحادي عشر والبكالوريا في المخابر العملية المجهزة بأحدث التقنيات.",
-footer_text: "جميع الحقوق محفوظة © الثانوية الصناعية الثالثة في دمشق"
-},
-en: {
-nav_about: "About Us",
-nav_specs: "Specializations",
-nav_gallery: "Photo Gallery",
-nav_news: "Latest News (Archive)",
-nav_contact: "Contact Us",
-school_name: "Third Industrial High School",
-school_city: "(In Damascus)",
-about_title: "About Us",
-about_p1: "The Third Industrial High School in Damascus is a prestigious educational institution and one of the oldest vocational schools in the capital. We feature an expert teaching staff and advanced laboratories that qualify students from the 10th grade up to the Vocational Baccalaureate.",
-about_p2: "Industrial education is the foundation for building the future, opening wide doors toward engineering and professional excellence, enabling our students to become tomorrow's leaders.",
-specs_title: "Specializations",
-gallery_title: "Photo Gallery",
-no_photos: "No photos available",
-news_title: "Latest News",
-latest_news_sample: "Welcome to the official website of the Third Industrial High School in Damascus.",
-view_all_news: "View All News & Archive",
-contact_title: "Contact Us",
-fb_label: "Official Facebook Page",
-fb_sub: "Click to visit page",
-map_label: "School Location on Map",
-map_sub: "Damascus - Google Maps",
-phone_label: "School Phone",
-archive_modal_title: "News & Events Archive",
-sample_post_title: "Start of the New Academic Year in School Labs",
-sample_post_desc: "Welcoming 10th, 11th, and Baccalaureate students into practical laboratories equipped with modern technologies.",
-footer_text: "All Rights Reserved © Third Industrial High School in Damascus"
-}
-};
-
-const langBtn = document.getElementById('langBtn');
-let currentLang = 'ar';
-
-langBtn.addEventListener('click', () => {
-currentLang = currentLang === 'ar' ? 'en' : 'ar';
-langBtn.textContent = currentLang === 'ar' ? 'EN' : 'ع';
-document.documentElement.lang = currentLang;
-document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-
-document.querySelectorAll('[data-i18n]').forEach(el => {
-const key = el.getAttribute('data-i18n');
-if (translations[currentLang][key]) {
-el.textContent = translations[currentLang][key];
-}
-});
-});
-</script>
+        // 4. فتح وإغلاق القائمة الجانبية
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('open');
+        }
+    </script>
 </body>
 </html>
