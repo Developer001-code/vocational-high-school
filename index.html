@@ -7,33 +7,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f4f7f6;
+            --bg-color: #1e222b;
             --bg-image: url('ccb1128d1c6e892e500219d88d87f25f.jpg');
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --text-color: #1a202c;
-            --text-secondary: #4a5568;
+            --card-bg: rgba(30, 35, 45, 0.92);
+            --text-color: #f0f4f8;
+            --text-secondary: #a0aec0;
             --accent-color: #d4af37;
-            --accent-hover: #b5952f;
-            --header-bg: rgba(255, 255, 255, 0.88);
-            --border-color: rgba(212, 175, 55, 0.35);
-            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-            --btn-bg: #edf2f7;
-            --btn-hover: #e2e8f0;
+            --accent-hover: #ffd700;
+            --header-bg: rgba(20, 24, 33, 0.95);
+            --border-color: rgba(212, 175, 55, 0.4);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --btn-bg: #2d3748;
+            --btn-hover: #4a5568;
+            --ticker-bg: rgba(212, 175, 55, 0.15);
         }
 
         [data-theme="dark"] {
-            --bg-color: #0d0f12;
+            --bg-color: #0c0d10;
             --bg-image: url('6e9545d912bbbfb75fe02178342c7f9c.jpg');
-            --card-bg: rgba(22, 26, 33, 0.92);
-            --text-color: #f7fafc;
-            --text-secondary: #cbd5e0;
-            --accent-color: #f1c40f;
-            --accent-hover: #d4ac0d;
-            --header-bg: rgba(15, 18, 24, 0.88);
-            --border-color: rgba(241, 196, 15, 0.3);
-            --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-            --btn-bg: #2d3748;
-            --btn-hover: #4a5568;
+            --card-bg: rgba(18, 20, 26, 0.92);
+            --text-color: #e2e8f0;
+            --text-secondary: #8c9bae;
+            --accent-color: #ffd700;
+            --accent-hover: #ffffff;
+            --header-bg: rgba(12, 13, 16, 0.95);
+            --border-color: rgba(255, 215, 0, 0.3);
+            --shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+            --btn-bg: #1e212b;
+            --btn-hover: #2d3242;
+            --ticker-bg: rgba(255, 215, 0, 0.1);
         }
 
         * {
@@ -41,7 +43,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         body {
@@ -51,7 +53,7 @@
             background-position: center;
             background-attachment: fixed;
             color: var(--text-color);
-            line-height: 1.7;
+            line-height: 1.8;
             min-height: 100vh;
         }
 
@@ -61,32 +63,33 @@
             top: 0;
             z-index: 1000;
             background: var(--header-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 12px 20px;
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--border-color);
+            padding: 15px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
 
         .brand-title {
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.4rem;
             color: var(--accent-color);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
 
         .controls {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
 
         .circle-btn {
-            width: 42px;
-            height: 42px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--accent-color);
             background: var(--btn-bg);
             color: var(--text-color);
             display: flex;
@@ -94,47 +97,53 @@
             justify-content: center;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.9rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             outline: none;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
         }
 
         .circle-btn:hover {
             background: var(--accent-color);
             color: #000;
-            transform: translateY(-2px);
+            transform: scale(1.08);
+            border-color: #fff;
         }
 
         .circle-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             fill: currentColor;
         }
 
         /* Navigation Drawer */
         .nav-menu {
             position: fixed;
-            top: 67px;
-            right: -280px;
-            width: 260px;
-            height: calc(100vh - 67px);
-            background: var(--card-bg);
-            backdrop-filter: blur(15px);
-            border-left: 1px solid var(--border-color);
-            padding: 25px 20px;
+            top: 79px;
+            right: -300px;
+            width: 280px;
+            height: calc(100vh - 79px);
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid var(--border-color);
+            padding: 30px 20px;
             display: flex;
             flex-direction: column;
             gap: 15px;
-            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: right 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
             z-index: 999;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.7);
         }
 
         [dir="ltr"] .nav-menu {
             right: auto;
-            left: -280px;
+            left: -300px;
             border-left: none;
-            border-right: 1px solid var(--border-color);
-            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 2px solid var(--border-color);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.7);
+            transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
         }
 
         .nav-menu.open {
@@ -145,103 +154,209 @@
             left: 0;
         }
 
-        .nav-menu a {
+        .nav-menu a, .nav-menu button {
             text-decoration: none;
             color: var(--text-color);
             font-weight: 700;
-            padding: 10px 15px;
-            border-radius: 12px;
+            font-size: 1.1rem;
+            padding: 15px 20px;
+            border-radius: 15px;
             background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            width: 100%;
+            display: block;
         }
 
-        .nav-menu a:hover {
+        .nav-menu a:hover, .nav-menu button:hover {
             background: var(--accent-color);
             color: #000;
+            border-color: transparent;
         }
 
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 50px 20px 35px;
-            background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 100%);
+            padding: 85px 20px 60px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 100%);
         }
 
         .hero h1 {
-            font-size: 2.2rem;
+            font-size: 3.2rem;
             font-weight: 800;
-            color: #f1c40f;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
-            margin-bottom: 8px;
+            color: var(--accent-color);
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
+            margin-bottom: 12px;
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: #ffffff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.9);
         }
 
         /* Main Container & Cards */
         .container {
-            max-width: 850px;
+            max-width: 950px;
             margin: 0 auto;
-            padding: 20px 16px 60px;
+            padding: 30px 20px 80px;
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 35px;
         }
 
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border-top: 4px solid var(--accent-color);
-            padding: 28px 24px;
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border-top: 5px solid var(--accent-color);
+            border: 1px solid var(--border-color);
+            padding: 35px 30px;
             box-shadow: var(--shadow);
         }
 
         .card h2 {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 800;
             color: var(--accent-color);
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
         }
 
         .card p {
             color: var(--text-secondary);
-            font-size: 1.05rem;
-            margin-bottom: 14px;
+            font-size: 1.15rem;
+            margin-bottom: 18px;
         }
 
-        /* Latest News Image */
+        /* Moving News Ticker Box */
+        .news-ticker-container {
+            background: var(--ticker-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        .news-badge {
+            background: var(--accent-color);
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .news-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .news-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        .news-date {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .news-title-text {
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .archive-trigger-card {
+            text-align: center;
+            padding: 25px;
+            background: var(--btn-bg);
+            border-radius: 18px;
+            border: 1px dashed var(--accent-color);
+        }
+
+        .archive-btn {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .archive-btn:hover {
+            transform: translateY(-3px);
+            background: #fff;
+        }
+
+        /* Latest News Content Block */
+        .news-content-block {
+            margin-top: 25px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
         .news-img {
             width: 100%;
-            max-height: 450px;
+            max-height: 500px;
             object-fit: cover;
-            border-radius: 14px;
-            margin-top: 12px;
-            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            margin-top: 15px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
             display: block;
         }
 
         /* Specializations Accordion */
         .accordion-item {
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            margin-bottom: 12px;
+            border-radius: 18px;
+            margin-bottom: 15px;
             overflow: hidden;
             background: var(--btn-bg);
         }
 
         .accordion-header {
             width: 100%;
-            padding: 16px 20px;
+            padding: 20px 25px;
             background: transparent;
             border: none;
             color: var(--text-color);
-            font-size: 1.1rem;
+            font-size: 1.25rem;
             font-weight: 700;
             display: flex;
             justify-content: space-between;
@@ -255,10 +370,10 @@
         }
 
         .accordion-icon {
-            font-size: 1.3rem;
+            font-size: 1.8rem;
             font-weight: 800;
             color: var(--accent-color);
-            transition: transform 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.04);
         }
 
         .accordion-item.active .accordion-icon {
@@ -268,66 +383,179 @@
         .accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.35s ease, padding 0.35s ease;
-            padding: 0 20px;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 25px;
             background: var(--card-bg);
             color: var(--text-secondary);
         }
 
         .accordion-item.active .accordion-content {
-            max-height: 300px;
-            padding: 16px 20px;
+            max-height: 400px;
+            padding: 22px 25px;
             border-top: 1px solid var(--border-color);
+            font-size: 1.1rem;
+        }
+
+        /* Gallery Placeholder */
+        .gallery-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--btn-bg);
+            border: 2px dashed var(--accent-color);
+            border-radius: 18px;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            font-weight: 700;
         }
 
         /* Contact & Facebook */
         .contact-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 18px;
         }
 
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
+            gap: 18px;
+            padding: 18px 22px;
             background: var(--btn-bg);
-            border-radius: 14px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
             text-decoration: none;
             color: var(--text-color);
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 1.15rem;
         }
 
         .contact-item:hover {
-            border: 1px solid var(--accent-color);
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .contact-item:hover .fb-badge {
+            background: #ffffff;
+            color: #1877F2;
         }
 
         .fb-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background: #1877F2;
             color: #fff;
             flex-shrink: 0;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .fb-badge svg {
-            width: 20px;
-            height: 20px;
-            fill: #ffffff;
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.9);
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            background: var(--header-bg);
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--accent-color);
+            font-size: 1.6rem;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .archive-post {
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .archive-post h4 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .archive-post p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 30px;
             background: var(--header-bg);
-            border-top: 1px solid var(--border-color);
+            border-top: 2px solid var(--border-color);
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 1.1rem;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -338,8 +566,7 @@
         <div class="controls">
             <button class="circle-btn" id="langBtn" onclick="toggleLanguage()" title="تغيير اللغة">EN</button>
             <button class="circle-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر">
-                <!-- Sun Icon -->
-                <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+                <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
             </button>
             <button class="circle-btn" id="menuBtn" onclick="toggleMenu()" title="القائمة">
                 <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
@@ -351,6 +578,7 @@
         <a href="#news" onclick="toggleMenu()" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</a>
         <a href="#about" onclick="toggleMenu()" data-ar="من نحن" data-en="About Us">من نحن</a>
         <a href="#specs" onclick="toggleMenu()" data-ar="الاختصاصات" data-en="Specializations">الاختصاصات</a>
+        <a href="#gallery" onclick="toggleMenu()" data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</a>
         <a href="#contact" onclick="toggleMenu()" data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</a>
     </nav>
 
@@ -360,87 +588,145 @@
     </section>
 
     <main class="container">
-        <!-- 1. قسم آخر الأخبار أولاً -->
+        <!-- 1. قسم آخر الأخبار المحدث -->
         <section class="card" id="news">
             <h2 data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</h2>
-            <p data-ar="تابعوا أحدث الإعلانات والفعاليات والأنشطة المدرسية الخاصة بطلاب الثانوية الصناعية الثالثة في دمشق:" 
-               data-en="Follow the latest announcements, events, and school activities for students of the Third Industrial High School in Damascus:">
-               تابعوا أحدث الإعلانات والفعاليات والأنشطة المدرسية الخاصة بطلاب الثانوية الصناعية الثالثة في دمشق:
-            </p>
-            <img src="FB_IMG_1796749534587.jpg" alt="منشور آخر الأخبار" class="news-img">
+            
+            <!-- شريط الأخبار المتحرك -->
+            <div class="news-ticker-container">
+                <div class="ticker-wrapper">
+                    <span class="news-badge" data-ar="جديد" data-en="New">جديد</span>
+                    <div class="news-item" onclick="document.getElementById('news').scrollIntoView({behavior: 'smooth'})">
+                        <span class="news-date">6 ديسمبر</span>
+                        <span class="news-title-text" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر فتح أرشيف الأخبار -->
+            <div class="archive-trigger-card">
+                <button class="archive-btn" onclick="openArchiveModal()" data-ar="عرض أرشيف الأخبار والذكريات" data-en="View News & Memories Archive">عرض أرشيف الأخبار والذكريات</button>
+            </div>
+
+            <!-- المنشور الحالي -->
+            <div class="news-content-block">
+                <h3 style="color: var(--accent-color); font-size: 1.4rem; margin-bottom: 10px;" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</h3>
+                <p style="color: var(--accent-color); font-weight: 700; margin-bottom: 10px;">6 ديسمبر</p>
+                <p data-ar="دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق." 
+                   data-en="Invitation to attend the Liberation Anniversary Ceremony at the Third Industrial High School in Damascus.">
+                   دعوة لحضور حفل ذكرى التحرير في الثانوية الصناعية الثالثة بدمشق.
+                </p>
+                <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="news-img">
+            </div>
         </section>
 
-        <!-- 2. قسم من نحن ثانياً -->
+        <!-- 2. قسم من نحن -->
         <section class="card" id="about">
             <h2 data-ar="من نحن" data-en="About Us">من نحن</h2>
             <p data-ar="تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا)." 
                data-en="The Third Industrial High School in Damascus is a prestigious educational institution and one of the oldest vocational schools in the capital. We feature an expert teaching staff and advanced laboratories qualifying students from 10th grade up to the Vocational Baccalaureate.">
                تعتبر الثانوية الصناعية الثالثة في دمشق صرحاً تعليمياً عريقاً، ومن أقدم المدارس المهنية في العاصمة. نتميز بكادر تدريسي خبير ومخابر متطورة تؤهل الطلاب من الصف العاشر وحتى الشهادة الثانوية المهنية (البكالوريا).
             </p>
-            <p data-ar="التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة للعمل المباشر أو متابعة الدراسة في المعاهد التقانية والجامعات الهندسية." 
-               data-en="Industrial education is the foundation for building the future, opening wide doors for direct employment or continuing studies in technical institutes and engineering universities.">
-               التعليم الصناعي هو الأساس لبناء المستقبل، حيث يفتح أبواباً واسعة للعمل المباشر أو متابعة الدراسة في المعاهد التقانية والجامعات الهندسية.
-            </p>
         </section>
 
-        <!-- 3. قسم الاختصاصات -->
+        <!-- 3. قسم الاختصاصات الستة الكامل -->
         <section class="card" id="specs">
             <h2 data-ar="الاختصاصات المهنية" data-en="Vocational Specializations">الاختصاصات المهنية</h2>
             
+            <!-- 1. التقنيات الإلكترونية -->
             <div class="accordion-item">
                 <button class="accordion-header" type="button">
                     <span data-ar="التقنيات الإلكترونية" data-en="Electronic Technologies">التقنيات الإلكترونية</span>
                     <span class="accordion-icon">+</span>
                 </button>
                 <div class="accordion-content">
-                    <p data-ar="يدرس الطالب الدارات الإلكترونية، أنظمة التحكم، الاتصالات، صيانة الأجهزة الذكية والموبايلات، والأنظمة الرقمية الحديثة." 
-                       data-en="Students study electronic circuits, control systems, communications, smart device and mobile maintenance, and modern digital systems.">
-                       يدرس الطالب الدارات الإلكترونية، أنظمة التحكم، الاتصالات، صيانة الأجهزة الذكية والموبايلات، والأنظمة الرقمية الحديثة.
+                    <p data-ar="دراسة نظرية وتطبيقية للدارات والأجهزة الإلكترونية، أنظمة التحكم، الاتصالات، والهوائيات، لتأهيل الطلاب في مجال الصيانة والأنظمة الذكية." 
+                       data-en="Theoretical and practical study of electronic circuits and devices, control systems, communications, and antennas, qualifying students in maintenance and smart systems.">
+                       دراسة نظرية وتطبيقية للدارات والأجهزة الإلكترونية، أنظمة التحكم، الاتصالات، والهوائيات، لتأهيل الطلاب في مجال الصيانة والأنظمة الذكية.
                     </p>
                 </div>
             </div>
 
+            <!-- 2. التقنيات الكهربائية -->
             <div class="accordion-item">
                 <button class="accordion-header" type="button">
                     <span data-ar="التقنيات الكهربائية" data-en="Electrical Technologies">التقنيات الكهربائية</span>
                     <span class="accordion-icon">+</span>
                 </button>
                 <div class="accordion-content">
-                    <p data-ar="يشمل التمديدات الكهربائية الصناعية والمنزلية، لف المحركات، لوحات التحكم الآلي (PLC)، وأنظمة الطاقة المتجددة." 
-                       data-en="Includes industrial and domestic electrical installations, motor winding, automated control panels (PLC), and renewable energy systems.">
-                       يشمل التمديدات الكهربائية الصناعية والمنزلية، لف المحركات، لوحات التحكم الآلي (PLC)، وأنظمة الطاقة المتجددة.
+                    <p data-ar="يركز على تأسيس وصيانة الشبكات الكهربائية، المحركات، الآلات الصناعية، والتمديدات الكهربائية بمختلف أنواعها." 
+                       data-en="Focuses on establishing and maintaining electrical networks, motors, industrial machines, and various types of electrical installations.">
+                       يركز على تأسيس وصيانة الشبكات الكهربائية، المحركات، الآلات الصناعية، والتمديدات الكهربائية بمختلف أنواعها.
                     </p>
                 </div>
             </div>
 
+            <!-- 3. التبريد والتكييف -->
             <div class="accordion-item">
                 <button class="accordion-header" type="button">
-                    <span data-ar="تقنيات الحاسوب والشبكات" data-en="Computer & Network Technologies">تقنيات الحاسوب والشبكات</span>
+                    <span data-ar="التبريد والتكييف" data-en="Refrigeration & Air Conditioning">التبريد والتكييف</span>
                     <span class="accordion-icon">+</span>
                 </button>
                 <div class="accordion-content">
-                    <p data-ar="يركز على صيانة الحواسيب، إدارة الشبكات، البرمجة الأساسية، وأنظمة التشغيل." 
-                       data-en="Focuses on computer maintenance, network administration, basic programming, and operating systems.">
-                       يركز على صيانة الحواسيب، إدارة الشبكات، البرمجة الأساسية، وأنظمة التشغيل.
+                    <p data-ar="تعليم أساسيات صيانة وتركيب أنظمة التبريد المنزلية والتجارية، بالإضافة إلى دارات التكييف المركزية والأنظمة الحرارية." 
+                       data-en="Teaching the fundamentals of maintaining and installing domestic and commercial refrigeration systems, in addition to central air conditioning circuits and thermal systems.">
+                       تعليم أساسيات صيانة وتركيب أنظمة التبريد المنزلية والتجارية، بالإضافة إلى دارات التكييف المركزية والأنظمة الحرارية.
                     </p>
                 </div>
             </div>
 
+            <!-- 4. النجارة -->
             <div class="accordion-item">
                 <button class="accordion-header" type="button">
-                    <span data-ar="الميكانيك العام والتشغيل" data-en="General Mechanics & Machining">الميكانيك العام والتشغيل</span>
+                    <span data-ar="النجارة" data-en="Carpentry">النجارة</span>
                     <span class="accordion-icon">+</span>
                 </button>
                 <div class="accordion-content">
-                    <p data-ar="يتدرب الطلاب على الخراطة، التسوية، اللحام، قراءة المخططات الهندسية، وتشغيل الآلات الصناعية." 
-                       data-en="Students train on turning, milling, welding, reading engineering blueprints, and operating industrial machinery.">
-                       يتدرب الطلاب على الخراطة، التسوية، اللحام، قراءة المخططات الهندسية، وتشغيل الآلات الصناعية.
+                    <p data-ar="تدريب الطلاب على فنون النجارة، تصنيع الأثاث والقطع الخشبية، واستخدام المعدات اليدوية والآلية الحديثة في النجارة." 
+                       data-en="Training students in the art of carpentry, manufacturing furniture and wooden pieces, and using modern hand and power tools in carpentry.">
+                       تدريب الطلاب على فنون النجارة، تصنيع الأثاث والقطع الخشبية، واستخدام المعدات اليدوية والآلية الحديثة في النجارة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5. الميكانيك -->
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="الميكانيك العام" data-en="General Mechanics">الميكانيك العام</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="يركز على تعليم أساسيات صيانة وتشغيل الآلات الصناعية، المحركات، وعمليات التجميع والتشكيل الميكانيكي." 
+                       data-en="Focuses on teaching the fundamentals of maintaining and operating industrial machinery, engines, and mechanical assembly and forming processes.">
+                       يركز على تعليم أساسيات صيانة وتشغيل الآلات الصناعية، المحركات، وعمليات التجميع والتشكيل الميكانيكي.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6. الخراطة -->
+            <div class="accordion-item">
+                <button class="accordion-header" type="button">
+                    <span data-ar="الخراطة والتشكيل المعدني" data-en="Turning & Metal Forming">الخراطة والتشكيل المعدني</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p data-ar="تعليم فنون تشغيل المعادن بدقة باستخدام المخارط والمعدات الصناعية، وتشكيل القطع المعدنية وفق المخططات الهندسية." 
+                       data-en="Teaching the art of precision metalworking using lathes and industrial equipment, and forming metal parts according to engineering blueprints.">
+                       تعليم فنون تشغيل المعادن بدقة باستخدام المخارط والمعدات الصناعية، وتشكيل القطع المعدنية وفق المخططات الهندسية.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- 4. قسم التواصل وصفحة الفيسبوك الرسمية -->
+        <!-- 4. قسم الصور (المعرض) -->
+        <section class="card" id="gallery">
+            <h2 data-ar="قسم الصور" data-en="Photo Gallery">قسم الصور</h2>
+            <div class="gallery-placeholder" data-ar="لا يوجد صور" data-en="No photos available">
+                لا يوجد صور
+            </div>
+        </section>
+
+        <!-- 5. قسم التواصل وصفحة الفيسبوك الرسمية -->
         <section class="card" id="contact">
             <h2 data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</h2>
             <div class="contact-list">
@@ -450,9 +736,9 @@
                 </div>
                 <div class="contact-item">
                     <span>📞</span>
-                    <span data-ar="الهاتف: متوفر في أوقات الدوام الرسمي" data-en="Phone: Available during official working hours">الهاتف: متوفر في أوقات الدوام الرسمي</span>
+                    <span data-ar="هاتف المدرسة: 0116133150" data-en="School Phone: 0116133150">هاتف المدرسة: 0116133150</span>
                 </div>
-                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <a href="https://www.facebook.com/share/1JcoJ7gUj2/" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span class="fb-badge" aria-label="Facebook">
                         <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                     </span>
@@ -462,45 +748,54 @@
         </section>
     </main>
 
+    <!-- النافذة المنبثقة لأرشيف الأخبار (الميموري) -->
+    <div class="modal-overlay" id="archiveModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="أرشيف الأخبار والذكريات" data-en="News & Memories Archive">أرشيف الأخبار والذكريات</h3>
+                <button class="close-modal" onclick="closeArchiveModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="archive-post">
+                    <h4>6 ديسمبر</h4>
+                    <p data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p data-ar="© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة" data-en="© 2026 Third Industrial High School in Damascus - All Rights Reserved">© 2026 الثانوية الصناعية الثالثة في دمشق - جميع الحقوق محفوظة</p>
     </footer>
 
     <script>
-        // 1. تفعيل الأكورديون للاختصاصات
         document.querySelectorAll('.accordion-header').forEach(button => {
             button.addEventListener('click', () => {
                 const item = button.parentElement;
                 const isActive = item.classList.contains('active');
                 
-                // إغلاق جميع العناصر الأخرى
                 document.querySelectorAll('.accordion-item').forEach(el => {
                     el.classList.remove('active');
                 });
 
-                // فتح العنصر الحالي إذا لم يكن مفتوحاً
                 if (!isActive) {
                     item.classList.add('active');
                 }
             });
         });
 
-        // 2. تبديل الوضع الليلي والنهاري
         let isDark = true;
         function toggleTheme() {
             isDark = !isDark;
             document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
             const icon = document.getElementById('themeIcon');
             if (isDark) {
-                // أيقونة الشمس للانتقال للنهاري
-                icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
-            } else {
-                // أيقونة القمر للانتقال لليلي
                 icon.innerHTML = '<path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+            } else {
+                icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
             }
         }
 
-        // 3. تبديل اللغة
         let currentLang = 'ar';
         function toggleLanguage() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -513,9 +808,22 @@
             });
         }
 
-        // 4. فتح وإغلاق القائمة الجانبية
         function toggleMenu() {
             document.getElementById('navMenu').classList.toggle('open');
+        }
+
+        const archiveModal = document.getElementById('archiveModal');
+        function openArchiveModal() {
+            archiveModal.classList.add('open');
+        }
+        function closeArchiveModal() {
+            archiveModal.classList.remove('open');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == archiveModal) {
+                closeArchiveModal();
+            }
         }
     </script>
 </body>
