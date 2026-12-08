@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الثانوية الصناعية الثالثة في دمشق</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #1e222b;
@@ -20,6 +20,7 @@
             --btn-bg: #2d3748;
             --btn-hover: #4a5568;
             --ticker-bg: rgba(212, 175, 55, 0.15);
+            --ruqaa-font: 'Aref Ruqaa', 'Cairo', serif;
         }
 
         [data-theme="dark"] {
@@ -43,7 +44,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+            transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, transform 0.35s ease;
         }
 
         body {
@@ -57,6 +58,12 @@
             min-height: 100vh;
         }
 
+        .ruqaa-title {
+            font-family: var(--ruqaa-font);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
         /* Header & Controls */
         header {
             position: sticky;
@@ -65,7 +72,7 @@
             background: var(--header-bg);
             backdrop-filter: blur(15px);
             border-bottom: 2px solid var(--border-color);
-            padding: 15px 25px;
+            padding: 14px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -73,8 +80,9 @@
         }
 
         .brand-title {
-            font-weight: 800;
-            font-size: 1.4rem;
+            font-family: var(--ruqaa-font);
+            font-weight: 700;
+            font-size: 1.55rem;
             color: var(--accent-color);
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
@@ -82,7 +90,7 @@
         .controls {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .circle-btn {
@@ -112,6 +120,18 @@
             border-color: #fff;
         }
 
+        .circle-btn:active {
+            transform: scale(0.94);
+        }
+
+        #themeIcon {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+
+        .theme-spin #themeIcon {
+            transform: rotate(360deg) scale(1.15);
+        }
+
         .circle-btn svg {
             width: 24px;
             height: 24px;
@@ -121,10 +141,10 @@
         /* Navigation Drawer */
         .nav-menu {
             position: fixed;
-            top: 79px;
+            top: 81px;
             right: -300px;
             width: 280px;
-            height: calc(100vh - 79px);
+            height: calc(100vh - 81px);
             background: var(--header-bg);
             backdrop-filter: blur(20px);
             border-left: 2px solid var(--border-color);
@@ -154,7 +174,7 @@
             left: 0;
         }
 
-        .nav-menu a, .nav-menu button {
+        .nav-menu a {
             text-decoration: none;
             color: var(--text-color);
             font-weight: 700;
@@ -164,12 +184,9 @@
             background: var(--btn-bg);
             border: 1px solid var(--border-color);
             text-align: center;
-            cursor: pointer;
-            width: 100%;
-            display: block;
         }
 
-        .nav-menu a:hover, .nav-menu button:hover {
+        .nav-menu a:hover {
             background: var(--accent-color);
             color: #000;
             border-color: transparent;
@@ -178,23 +195,47 @@
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 85px 20px 60px;
-            background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 100%);
+            padding: 75px 20px 60px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 100%);
         }
 
-        .hero h1 {
+        .hero-box {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            border-radius: 26px;
+            background: rgba(12, 14, 20, 0.48);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-line-main {
+            font-family: var(--ruqaa-font);
             font-size: 3.2rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--accent-color);
-            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
-            margin-bottom: 12px;
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95);
+            line-height: 1.35;
+            margin-bottom: 6px;
         }
 
-        .hero p {
-            font-size: 1.8rem;
+        .hero-line-sub {
+            font-family: var(--ruqaa-font);
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95);
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .hero-line-city {
+            font-family: var(--ruqaa-font);
+            font-size: 2rem;
             font-weight: 700;
             color: #ffffff;
-            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.95);
+            line-height: 1.4;
         }
 
         /* Main Container & Cards */
@@ -237,7 +278,7 @@
             background: var(--ticker-bg);
             border: 2px solid var(--accent-color);
             border-radius: 18px;
-            padding: 20px;
+            padding: 18px 20px;
             margin-bottom: 20px;
             overflow: hidden;
             position: relative;
@@ -246,8 +287,8 @@
         .ticker-wrapper {
             display: flex;
             align-items: center;
-            gap: 20px;
-            animation: marquee 20s linear infinite;
+            gap: 18px;
+            animation: marquee 18s linear infinite;
             white-space: nowrap;
         }
 
@@ -266,18 +307,27 @@
         }
 
         .news-item {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             cursor: pointer;
-            padding: 10px 20px;
-            border-radius: 12px;
+            padding: 8px 18px;
+            border-radius: 14px;
             background: var(--btn-bg);
             border: 1px solid var(--border-color);
         }
 
         .news-item:hover {
             border-color: var(--accent-color);
+        }
+
+        .ticker-thumb {
+            width: 54px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--accent-color);
+            flex-shrink: 0;
         }
 
         .news-date {
@@ -315,7 +365,6 @@
             font-size: 1.1rem;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
         }
 
         .archive-btn:hover {
@@ -583,8 +632,11 @@
     </nav>
 
     <section class="hero">
-        <h1 data-ar="الثانوية الصناعية الثالثة" data-en="The Third Industrial High School">الثانوية الصناعية الثالثة</h1>
-        <p data-ar="(في دمشق)" data-en="(In Damascus)">(في دمشق)</p>
+        <div class="hero-box">
+            <div class="hero-line-main" data-ar="الثانوية الصناعية" data-en="The Industrial High School">الثانوية الصناعية</div>
+            <div class="hero-line-sub" data-ar="الثالثة" data-en="The Third">الثالثة</div>
+            <div class="hero-line-city" data-ar="(في دمشق)" data-en="(In Damascus)">(في دمشق)</div>
+        </div>
     </section>
 
     <main class="container">
@@ -592,11 +644,12 @@
         <section class="card" id="news">
             <h2 data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</h2>
             
-            <!-- شريط الأخبار المتحرك -->
+            <!-- شريط الأخبار المتحرك مع الصورة -->
             <div class="news-ticker-container">
                 <div class="ticker-wrapper">
                     <span class="news-badge" data-ar="جديد" data-en="New">جديد</span>
-                    <div class="news-item" onclick="document.getElementById('news').scrollIntoView({behavior: 'smooth'})">
+                    <div class="news-item" onclick="document.querySelector('.news-content-block').scrollIntoView({behavior: 'smooth'})">
+                        <img src="FB_IMG_1796749534587.jpg" alt="دعوة حفل ذكرى التحرير" class="ticker-thumb">
                         <span class="news-date">6 ديسمبر</span>
                         <span class="news-title-text" data-ar="دعوة حفل ذكرى التحرير" data-en="Liberation Anniversary Ceremony Invitation">دعوة حفل ذكرى التحرير</span>
                     </div>
@@ -730,14 +783,14 @@
         <section class="card" id="contact">
             <h2 data-ar="التواصل والصفحة الرسمية" data-en="Contact & Official Page">التواصل والصفحة الرسمية</h2>
             <div class="contact-list">
-                <div class="contact-item">
+                <a href="https://maps.google.com/?q=33.5138,36.2765" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span>📍</span>
-                    <span data-ar="الموقع: دمشق - سوريا" data-en="Location: Damascus - Syria">الموقع: دمشق - سوريا</span>
-                </div>
-                <div class="contact-item">
+                    <span data-ar="الموقع: دمشق - سوريا (فتح على خرائط جوجل)" data-en="Location: Damascus - Syria (Open in Google Maps)">الموقع: دمشق - سوريا (فتح على خرائط جوجل)</span>
+                </a>
+                <a href="tel:0116133150" class="contact-item">
                     <span>📞</span>
                     <span data-ar="هاتف المدرسة: 0116133150" data-en="School Phone: 0116133150">هاتف المدرسة: 0116133150</span>
-                </div>
+                </a>
                 <a href="https://www.facebook.com/share/1JcoJ7gUj2/" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span class="fb-badge" aria-label="Facebook">
                         <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
@@ -786,6 +839,11 @@
 
         let isDark = true;
         function toggleTheme() {
+            const btn = document.getElementById('themeBtn');
+            btn.classList.remove('theme-spin');
+            void btn.offsetWidth;
+            btn.classList.add('theme-spin');
+
             isDark = !isDark;
             document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
             const icon = document.getElementById('themeIcon');
