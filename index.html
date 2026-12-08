@@ -9,37 +9,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f6f9;
       --surface: #ffffff;
       --surface-alt: #eef2f6;
-      --text: #16202a;
-      --muted: #586575;
+      --text: #15202b;
+      --muted: #5a6778;
       --primary: #0f5132;
-      --primary-soft: rgba(15, 81, 50, 0.1);
+      --primary-soft: rgba(15, 81, 50, 0.11);
       --accent: #c59b27;
-      --border: #dde3ea;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --border: #dce3ec;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
       --radius: 18px;
       --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
-      --bg: #0e141b;
-      --surface: #161f2a;
-      --surface-alt: #1f2b3a;
-      --text: #eef2f6;
-      --muted: #9fb0c3;
+      --bg: #0d131a;
+      --surface: #151e29;
+      --surface-alt: #1e2a38;
+      --text: #eef3f8;
+      --muted: #9eb0c4;
       --primary: #2ea06c;
-      --primary-soft: rgba(46, 160, 108, 0.15);
+      --primary-soft: rgba(46, 160, 108, 0.16);
       --accent: #e0b843;
-      --border: #2a394c;
-      --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+      --border: #2a394b;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -65,7 +69,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
       background: color-mix(in srgb, var(--surface) 88%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -76,40 +80,41 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 14px;
+      padding: 13px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
     }
 
     .brand-badge {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), #198754);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       box-shadow: var(--shadow);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
       color: var(--primary);
     }
 
-    nav {
+    .desktop-nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .nav-link, .btn {
@@ -117,9 +122,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -148,7 +153,7 @@
     /* Smooth Theme Toggle */
     .theme-toggle {
       position: relative;
-      width: 64px;
+      width: 62px;
       height: 34px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -179,21 +184,57 @@
       color: #111;
     }
 
-    /* Hero / Main News */
-    main {
-      padding: 32px 0 64px;
-      display: grid;
-      gap: 36px;
+    /* Mobile Hamburger (Three lines / menu drawer) */
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
-    .hero-card {
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 0 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    @media (max-width: 900px) {
+      .desktop-nav {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Main Content */
+    main {
+      padding: 28px 0 60px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      display: grid;
-      gap: 22px;
       transition: background var(--transition), border-color var(--transition);
     }
 
@@ -203,73 +244,55 @@
       gap: 6px;
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       width: fit-content;
     }
 
-    .hero-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      color: var(--text);
-    }
-
-    .news-details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .detail-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .detail-box h3 {
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .detail-box ul {
-      padding-right: 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Carousel / Slideshow */
-    .section-head {
+    .news-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 10px;
       margin-bottom: 14px;
     }
 
-    .section-title {
-      font-size: 1.65rem;
-      color: var(--primary);
+    .news-title {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      color: var(--text);
+    }
+
+    .news-summary {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    /* Horizontal Carousel */
+    .carousel-wrap {
+      position: relative;
     }
 
     .carousel {
       position: relative;
-      border-radius: var(--radius);
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: #0c1218;
       aspect-ratio: 16 / 10;
-      max-height: 540px;
+      max-height: 520px;
       width: 100%;
     }
 
     .carousel-track {
       display: flex;
       height: 100%;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
     .slide {
@@ -279,7 +302,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0b1015;
     }
 
     .slide img {
@@ -288,7 +310,7 @@
       object-fit: contain;
     }
 
-    .slide-caption {
+    .slide-badge {
       position: absolute;
       bottom: 14px;
       right: 14px;
@@ -296,7 +318,7 @@
       color: #fff;
       padding: 6px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       backdrop-filter: blur(6px);
     }
 
@@ -304,17 +326,17 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
       background: rgba(15, 23, 42, 0.72);
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .carousel-btn:hover {
@@ -323,19 +345,27 @@
     }
 
     .carousel-btn.prev {
-      right: 14px;
+      right: 12px;
     }
 
     .carousel-btn.next {
-      left: 14px;
+      left: 12px;
+    }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .carousel-dots {
       display: flex;
-      justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 7px;
     }
 
     .dot {
@@ -349,23 +379,81 @@
     }
 
     .dot.active {
-      width: 24px;
+      width: 22px;
       border-radius: 999px;
       background: var(--primary);
     }
 
-    /* Gallery Preview & View More */
-    .gallery-card {
+    /* Expandable Details Panel */
+    .details-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .details-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .details-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .details-box h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .details-box ul {
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Gallery Section */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      color: var(--primary);
     }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -399,8 +487,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 200;
+      padding: 18px;
+      z-index: 220;
     }
 
     .modal-backdrop.open {
@@ -408,7 +496,7 @@
     }
 
     .modal-box {
-      width: min(680px, 100%);
+      width: min(700px, 100%);
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
@@ -423,8 +511,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .close-btn {
@@ -440,7 +528,7 @@
 
     footer {
       text-align: center;
-      padding: 24px 0 36px;
+      padding: 22px 0 36px;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -448,94 +536,131 @@
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
-      <a href="#top" class="brand">
-        <div class="brand-badge">⚡</div>
-        <span class="brand-title calligraphy">الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ</span>
-      </a>
+    <div class="container">
+      <div class="nav-wrap">
+        <a href="#top" class="brand">
+          <div class="brand-badge">⚡</div>
+          <span class="brand-title calligraphy" data-ar="الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ" data-en="Third Industrial Secondary School">الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ</span>
+        </a>
 
-      <nav>
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#news" class="nav-link" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</a>
+          <a href="#gallery" class="nav-link" data-ar="الصور" data-en="Gallery">الصور</a>
+          <button type="button" class="nav-link" id="openArchiveBtn" data-ar="الأرشيف" data-en="Archive">الأرشيف</button>
+          <a href="#contact" class="nav-link" data-ar="اتصال" data-en="Contact">اتصال</a>
+          <button type="button" class="nav-link" id="langToggleBtn">EN</button>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="تبديل النمط">
+            <span class="theme-knob" id="themeKnob">☀️</span>
+          </button>
+        </nav>
+
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="القائمة">☰</button>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
         <a href="#news" class="nav-link">آخر الأخبار</a>
         <a href="#gallery" class="nav-link">الصور</a>
-        <button type="button" class="nav-link" id="openArchiveBtn">الأرشيف</button>
-        <a href="tel:+963110000000" class="nav-link">اتصال</a>
-        <a href="https://maps.google.com/?q=Damascus,Syria" target="_blank" rel="noopener noreferrer" class="nav-link">الموقع</a>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تبديل النمط">
-          <span class="theme-knob" id="themeKnob">☀️</span>
-        </button>
-      </nav>
+        <button type="button" class="nav-link" id="mobileArchiveBtn">الأرشيف</button>
+        <a href="#contact" class="nav-link">اتصال</a>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 4px;">
+          <button type="button" class="nav-link" id="mobileLangBtn">EN</button>
+          <button type="button" class="theme-toggle" id="mobileThemeToggle" aria-label="تبديل النمط">
+            <span class="theme-knob" id="mobileThemeKnob">☀️</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container" id="top">
-    <!-- Primary News Section -->
-    <section class="hero-card" id="news">
-      <span class="tag">📌 الخبر الرئيسي</span>
-      <h1 class="hero-title calligraphy">احتفالية ذكرى التحرير في الثَّانَوِيَّةِ الصِّنَاعِيَّةِ الثَّالِثَةِ</h1>
-      <p>
-        أقامت إدارة المدرسة والهيئة التعليمية والطلاب احتفالية مميزة في باحة المدرسة بمناسبة ذكرى التحرير، تخللها رفع العلم، كلمات ترحيبية وتوجيهية، وفقرات طلابية وتكريمية في أجواء وطنية حماسية.
-      </p>
+    <!-- Latest News Section: 7 December Liberation Celebration -->
+    <section class="card" id="news">
+      <span class="tag">📌 7 ديسمبر — آخر الأخبار</span>
 
-      <div class="news-details">
-        <div class="detail-box">
-          <h3>الضيوف والمتحدثون</h3>
-          <ul>
-            <li>الكادر الإداري والتدريسي في المدرسة.</li>
-            <li>المتحدثون والضيوف المشاركون في فقرات الكلمات والتوجيه.</li>
-            <li>الطلاب المشاركون في تقديم الفقرات ورفع العلم.</li>
-          </ul>
-        </div>
-        <div class="detail-box">
-          <h3>أبرز فقرات البرنامج</h3>
-          <ul>
-            <li>اصطفاف الطلاب والهيئة التعليمية في ساحة المدرسة ورفع العلم.</li>
-            <li>إلقاء الكلمات الرئيسية من المنصة.</li>
-            <li>توثيق اللحظات الجماعية والتكريمية للطلاب.</li>
-          </ul>
-        </div>
+      <div class="news-header">
+        <h1 class="news-title calligraphy">احتفالية ذكرى التحرير في الثَّانَوِيَّةِ الصِّنَاعِيَّةِ الثَّالِثَةُ</h1>
+        <button type="button" class="btn btn-primary" id="toggleDetailsBtn" aria-expanded="false">التفاصيل</button>
       </div>
 
-      <!-- News Sliding Carousel (Starts on image #1) -->
-      <div>
-        <div class="section-head">
-          <h2 class="section-title calligraphy">ألبوم صور آخر الأخبار</h2>
-          <span id="slideCounter" style="color: var(--muted); font-size: 0.9rem;"></span>
-        </div>
+      <p class="news-summary">
+        تغطية مصوّرة لفعالية 7 ديسمبر في باحة المدرسة؛ قلّب الصور يميناً ويساراً واضغط على «التفاصيل» لعرض الشرح الكامل.
+      </p>
 
+      <!-- Swipeable / Button-controlled Horizontal Carousel starting at Image #1 -->
+      <div class="carousel-wrap">
         <div class="carousel" id="newsCarousel">
           <div class="carousel-track" id="carouselTrack"></div>
           <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="الصورة السابقة">❯</button>
           <button type="button" class="carousel-btn next" id="nextSlide" aria-label="الصورة التالية">❮</button>
         </div>
-        <div class="carousel-dots" id="carouselDots"></div>
+
+        <div class="carousel-footer">
+          <div class="carousel-dots" id="carouselDots"></div>
+          <span id="slideCounter" style="color: var(--muted); font-size: 0.9rem; font-weight: 600;"></span>
+        </div>
+      </div>
+
+      <!-- Hidden until "التفاصيل" is clicked -->
+      <div class="details-panel" id="detailsPanel" aria-hidden="true">
+        <h3 style="color: var(--primary); font-size: 1.08rem;">الشرح الكامل لفعالية 7 ديسمبر</h3>
+        <p style="color: var(--muted); margin-top: 6px; font-size: 0.95rem;">
+          شهدت باحة المدرسة في 7 ديسمبر إقامة فعالية احتفالية بمناسبة ذكرى التحرير بحضور الإدارة والهيئة التعليمية والطلاب، وتضمنت فقرات خطابية وتكريمية ومشاركات طلابية في أجواء وطنية مميزة.
+        </p>
+        <div class="details-grid">
+          <div class="details-box">
+            <h4>الضيوف والمشاركون</h4>
+            <ul>
+              <li>إدارة المدرسة والكادر التدريسي.</li>
+              <li>الضيوف والمتحدثون المشاركون في المنصة.</li>
+              <li>الطلاب المشاركون في الفقرات والتنظيم.</li>
+            </ul>
+          </div>
+          <div class="details-box">
+            <h4>محاور الفعالية</h4>
+            <ul>
+              <li>اصطفاف الطلاب والهيئة التعليمية ورفع العلم.</li>
+              <li>إلقاء الكلمات وتقديم الفقرات الخاصة بالذكرى.</li>
+              <li>توثيق الصور الجماعية ولحظات التكريم.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Gallery Section (Auto-populated from News images without duplicates) -->
-    <section class="gallery-card" id="gallery">
+    <!-- Gallery Section: Automatically fed from News images without duplicates -->
+    <section class="card" id="gallery">
       <div class="section-head">
-        <h2 class="section-title calligraphy">معرض الصور</h2>
+        <h2 class="section-title calligraphy">الصور</h2>
         <button type="button" class="btn btn-primary" id="viewMoreGalleryBtn">عرض المزيد</button>
       </div>
-      <p style="color: var(--muted); font-size: 0.94rem;">
-        يتم تحديث معرض الصور تلقائياً من صور آخر الأخبار مع استبعاد التكرار.
+      <p style="color: var(--muted); font-size: 0.93rem;">
+        يتم تحديث معرض الصور تلقائياً من صور آخر الأخبار بعد استبعاد الصور المكررة.
       </p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
+
+    <!-- Contact Section -->
+    <section class="card" id="contact">
+      <h2 class="section-title calligraphy" style="margin-bottom: 8px;">اتصل بنا</h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        الثَّانَوِيَّةُ الصِّنَاعِيَّةُ الثَّالِثَةُ — للاستفسارات والمراسلات المدرسية.
+      </p>
+    </section>
   </main>
 
-  <!-- Archive Modal (6th December Invitation moved here) -->
+  <!-- Archive Modal (6 December Invitation moved here) -->
   <div class="modal-backdrop" id="archiveModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.4rem;">أرشيف المنشورات السابقة</h3>
+        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.35rem;">الأرشيف</h3>
         <button type="button" class="close-btn" id="closeArchiveBtn" aria-label="إغلاق">✕</button>
       </div>
+
       <article style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
-        <span class="tag" style="margin-bottom: 8px;">6 ديسمبر — دعوة مؤرشفة</span>
+        <span class="tag" style="margin-bottom: 8px;">6 ديسمبر — مؤرشف</span>
         <h4 style="margin-bottom: 6px;">دعوة لحضور فعالية 6 ديسمبر</h4>
-        <p style="color: var(--muted); font-size: 0.95rem;">
-          تم نقل منشور الدعوة الخاص بيوم 6 ديسمبر إلى الأرشيف بعد اعتماد منشور ذكرى التحرير كخبر رئيسي على الصفحة.
+        <p style="color: var(--muted); font-size: 0.94rem;">
+          تم نقل منشور دعوة 6 ديسمبر إلى الأرشيف بعد اعتماد تغطية 7 ديسمبر في آخر الأخبار.
         </p>
       </article>
     </div>
@@ -545,7 +670,7 @@
   <div class="modal-backdrop" id="fullGalleryModal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.4rem;">جميع صور الحفل</h3>
+        <h3 class="calligraphy" style="color: var(--primary); font-size: 1.35rem;">جميع الصور</h3>
         <button type="button" class="close-btn" id="closeFullGalleryBtn" aria-label="إغلاق">✕</button>
       </div>
       <div class="gallery-grid" id="fullGalleryGrid"></div>
@@ -557,65 +682,109 @@
   </footer>
 
   <script>
-    // Unique images from the event news (duplicates removed)
-    const rawNewsImages = [
-      { src: "1000225299.jpg", title: "صورة 1 — كلمة من المنصة" },
-      { src: "1000225293.jpg", title: "صورة 2 — متابعة الفقرات على المنصة" },
-      { src: "1000225288.jpg", title: "صورة 3 — رفع العلم في ساحة المدرسة" },
-      { src: "1000225289.jpg", title: "صورة 4 — حضور الكادر والمدعوين" },
-      { src: "1000225291.jpg", title: "صورة 5 — اصطفاف الهيئة التعليمية والطلاب" },
-      { src: "1000225292.jpg", title: "صورة 6 — مشهد من الطابور والاحتفال" },
-      { src: "1000225295.jpg", title: "صورة 7 — مشاركة الطلاب والكادر" },
-      { src: "1000225297.jpg", title: "صورة 8 — توثيق من ساحة المدرسة" },
-      { src: "1000225296.jpg", title: "صورة 9 — لقطة جماعية أمام المبنى" },
-      { src: "1000225294_2.jpg", title: "صورة 10 — لقطة جماعية مع الطلاب" },
-      { src: "1000225301.jpg", title: "صورة 11 — تكريم وصورة جماعية على المنصة" }
+    // Source images for 7 December news (duplicates removed automatically)
+    const rawDec7Images = [
+      { src: "1000225299.jpg", label: "صورة 1 — كلمة من المنصة" },
+      { src: "1000225293.jpg", label: "صورة 2 — متابعة الفقرات" },
+      { src: "1000225288.jpg", label: "صورة 3 — رفع العلم في الساحة" },
+      { src: "1000225289.jpg", label: "صورة 4 — حضور الكادر والضيوف" },
+      { src: "1000225291.jpg", label: "صورة 5 — اصطفاف الطلاب والكادر" },
+      { src: "1000225292.jpg", label: "صورة 6 — مشهد من الطابور والاحتفال" },
+      { src: "1000225295.jpg", label: "صورة 7 — مشاركة الطلاب" },
+      { src: "1000225297.jpg", label: "صورة 8 — توثيق من الباحة" },
+      { src: "1000225296.jpg", label: "صورة 9 — لقطة جماعية أمام المبنى" },
+      { src: "1000225294_2.jpg", label: "صورة 10 — لقطة جماعية مع الطلاب" },
+      { src: "1000225301.jpg", label: "صورة 11 — تكريم وصورة جماعية" }
     ];
 
-    // Rule: deduplicate images and feed News -> Gallery automatically
-    function getUniqueImages(items) {
+    function deduplicateImages(list) {
       const seen = new Set();
-      return items.filter((item) => {
+      return list.filter((item) => {
         if (seen.has(item.src)) return false;
         seen.add(item.src);
         return true;
       });
     }
 
-    const newsImages = getUniqueImages(rawNewsImages);
-    const galleryImages = [...newsImages]; // Auto-sync rule
+    // Rule: every image posted in Latest News automatically feeds Gallery (deduplicated)
+    const newsImages = deduplicateImages(rawDec7Images);
+    const galleryImages = [...newsImages];
 
-    // Theme toggle
+    // Theme handling
+    const htmlEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeKnob = document.getElementById("themeKnob");
-    const htmlEl = document.documentElement;
+    const mobileThemeToggle = document.getElementById("mobileThemeToggle");
+    const mobileThemeKnob = document.getElementById("mobileThemeKnob");
 
-    function applyTheme(theme) {
-      htmlEl.setAttribute("data-theme", theme);
-      themeKnob.textContent = theme === "dark" ? "🌙" : "☀️";
-      localStorage.setItem("school-theme", theme);
+    function setTheme(mode) {
+      htmlEl.setAttribute("data-theme", mode);
+      const icon = mode === "dark" ? "🌙" : "☀️";
+      themeKnob.textContent = icon;
+      mobileThemeKnob.textContent = icon;
+      localStorage.setItem("ind3-theme", mode);
     }
 
-    applyTheme(localStorage.getItem("school-theme") || "light");
+    setTheme(localStorage.getItem("ind3-theme") || "light");
 
-    themeToggle.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+    function toggleTheme() {
+      setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    }
+
+    themeToggle.addEventListener("click", toggleTheme);
+    mobileThemeToggle.addEventListener("click", toggleTheme);
+
+    // Language toggle (AR / EN labels where data-en is provided)
+    let currentLang = "ar";
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const mobileLangBtn = document.getElementById("mobileLangBtn");
+
+    function switchLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+        el.textContent = currentLang === "en" ? el.dataset.en : el.dataset.ar;
+      });
+      const btnText = currentLang === "en" ? "AR" : "EN";
+      langToggleBtn.textContent = btnText;
+      mobileLangBtn.textContent = btnText;
+    }
+
+    langToggleBtn.addEventListener("click", switchLanguage);
+    mobileLangBtn.addEventListener("click", switchLanguage);
+
+    // Mobile drawer toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileDrawer.classList.toggle("open");
+    });
+    mobileDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => mobileDrawer.classList.remove("open"));
     });
 
-    // Carousel logic (starts at index 0, loops seamlessly)
+    // Expandable Details button under news carousel
+    const toggleDetailsBtn = document.getElementById("toggleDetailsBtn");
+    const detailsPanel = document.getElementById("detailsPanel");
+    toggleDetailsBtn.addEventListener("click", () => {
+      const isOpen = detailsPanel.classList.toggle("open");
+      toggleDetailsBtn.setAttribute("aria-expanded", String(isOpen));
+      detailsPanel.setAttribute("aria-hidden", String(!isOpen));
+      toggleDetailsBtn.textContent = isOpen ? "إخفاء التفاصيل" : "التفاصيل";
+    });
+
+    // Horizontal Carousel logic (starts at index 0 -> Image #1)
     const track = document.getElementById("carouselTrack");
     const dotsWrap = document.getElementById("carouselDots");
     const counterEl = document.getElementById("slideCounter");
-    let currentIndex = 0;
+    let activeSlide = 0;
 
-    function renderCarousel() {
+    function buildCarousel() {
       track.innerHTML = newsImages
         .map(
-          (img) => `
+          (item) => `
           <div class="slide">
-            <img src="${img.src}" alt="${img.title}" loading="lazy" />
-            <span class="slide-caption">${img.title}</span>
+            <img src="${item.src}" alt="${item.label}" loading="lazy" />
+            <span class="slide-badge">${item.label}</span>
           </div>
         `
         )
@@ -623,66 +792,62 @@
 
       dotsWrap.innerHTML = newsImages
         .map(
-          (_, idx) =>
-            `<button type="button" class="dot ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="الانتقال إلى الصورة ${idx + 1}"></button>`
+          (_, i) =>
+            `<button type="button" class="dot ${i === 0 ? "active" : ""}" data-index="${i}" aria-label="الصورة ${i + 1}"></button>`
         )
         .join("");
 
       dotsWrap.querySelectorAll(".dot").forEach((dot) => {
-        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.idx)));
+        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
       });
 
-      updateCarousel();
+      syncCarousel();
     }
 
-    function updateCarousel() {
-      // RTL translateX positive shifts slides to the right
-      track.style.transform = `translateX(${currentIndex * 100}%)`;
-      counterEl.textContent = `الصورة ${currentIndex + 1} من ${newsImages.length}`;
-      dotsWrap.querySelectorAll(".dot").forEach((d, i) => {
-        d.classList.toggle("active", i === currentIndex);
+    function syncCarousel() {
+      track.style.transform = `translateX(${activeSlide * 100}%)`;
+      counterEl.textContent = `${activeSlide + 1} / ${newsImages.length}`;
+      dotsWrap.querySelectorAll(".dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === activeSlide);
       });
     }
 
     function goToSlide(index) {
       const total = newsImages.length;
-      currentIndex = ((index % total) + total) % total;
-      updateCarousel();
+      activeSlide = ((index % total) + total) % total;
+      syncCarousel();
     }
 
-    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentIndex + 1));
-    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentIndex - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(activeSlide + 1));
+    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(activeSlide - 1));
 
-    // Swipe support on touch devices
-    let touchStartX = 0;
+    // Touch swipe right/left
+    let startX = 0;
     const carouselEl = document.getElementById("newsCarousel");
     carouselEl.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
+      startX = e.changedTouches[0].screenX;
     }, { passive: true });
 
     carouselEl.addEventListener("touchend", (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchEndX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        if (diff > 0) {
-          goToSlide(currentIndex + 1);
-        } else {
-          goToSlide(currentIndex - 1);
-        }
+      const endX = e.changedTouches[0].screenX;
+      const delta = endX - startX;
+      if (Math.abs(delta) > 40) {
+        if (delta > 0) goToSlide(activeSlide + 1);
+        else goToSlide(activeSlide - 1);
       }
     }, { passive: true });
 
-    // Gallery preview & full modal
+    // Gallery preview (4 images) + Full modal
     const galleryGrid = document.getElementById("galleryGrid");
     const fullGalleryGrid = document.getElementById("fullGalleryGrid");
 
-    function renderGalleries() {
-      const previewItems = galleryImages.slice(0, 4);
-      galleryGrid.innerHTML = previewItems
+    function buildGalleries() {
+      const preview = galleryImages.slice(0, 4);
+      galleryGrid.innerHTML = preview
         .map(
-          (img, idx) => `
-          <div class="thumb" onclick="openSlideFromGallery(${idx})">
-            <img src="${img.src}" alt="${img.title}" loading="lazy" />
+          (item, idx) => `
+          <div class="thumb" onclick="jumpToNewsSlide(${idx})">
+            <img src="${item.src}" alt="${item.label}" loading="lazy" />
           </div>
         `
         )
@@ -690,19 +855,19 @@
 
       fullGalleryGrid.innerHTML = galleryImages
         .map(
-          (img, idx) => `
-          <div class="thumb" onclick="openSlideFromGallery(${idx})">
-            <img src="${img.src}" alt="${img.title}" loading="lazy" />
+          (item, idx) => `
+          <div class="thumb" onclick="jumpToNewsSlide(${idx})">
+            <img src="${item.src}" alt="${item.label}" loading="lazy" />
           </div>
         `
         )
         .join("");
     }
 
-    window.openSlideFromGallery = function (idx) {
+    window.jumpToNewsSlide = function (idx) {
       closeModal(fullGalleryModal);
       goToSlide(idx);
-      document.getElementById("newsCarousel").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("news").scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     // Modals
@@ -720,6 +885,10 @@
     }
 
     document.getElementById("openArchiveBtn").addEventListener("click", () => openModal(archiveModal));
+    document.getElementById("mobileArchiveBtn").addEventListener("click", () => {
+      mobileDrawer.classList.remove("open");
+      openModal(archiveModal);
+    });
     document.getElementById("closeArchiveBtn").addEventListener("click", () => closeModal(archiveModal));
     document.getElementById("viewMoreGalleryBtn").addEventListener("click", () => openModal(fullGalleryModal));
     document.getElementById("closeFullGalleryBtn").addEventListener("click", () => closeModal(fullGalleryModal));
@@ -730,8 +899,8 @@
       });
     });
 
-    renderCarousel();
-    renderGalleries();
+    buildCarousel();
+    buildGalleries();
   </script>
 </body>
 </html>
